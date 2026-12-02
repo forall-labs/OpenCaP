@@ -6,3 +6,7 @@ hf_token.txt
 *.jsonl
 outputs/
 .DS_Store
+*.egg-info/
+paper/figures/*.pdf
+paper/figures/renders/
+paper/figures/fig_*.tex

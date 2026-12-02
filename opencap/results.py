@@ -195,3 +195,60 @@ def cross_check(run_dir: str | Path) -> tuple[bool, str]:
     if done != summary.completed:
         return False, f"successes {done} != summary {summary.completed}"
     return True, f"{done}/{n} agree"
+
+
+# --------------------------------------------------------------------------- #
+# Multi-turn (retry-loop) episodes: what the loop actually did
+# --------------------------------------------------------------------------- #
+#: The loop's own counters, written at the end of the trial's summary.txt.
+_LOOP_COUNTER = re.compile(r"Num Code Blocks:\s*(\d+)")
+#: The same error pattern opencap.repair uses for every single-pass level.
+ERROR_RE = re.compile(r"\w*Error:[^\n]{0,160}")
+#: Raised by the environment, not the program, once the trial's step budget
+#: is spent. The loop never resets the simulator between attempts, so late
+#: attempts can hit it before doing anything.
+TIME_LIMIT = "executing action in terminated episode"
+
+
+def final_loop_log(ep: dict) -> str:
+    """Summary tail of a multi-turn episode's FINAL attempt ("" if absent).
+
+    `turns` is NOT the attempt history. It holds one entry per trial dir,
+    sorted by dir NAME (sandboxrc first, then reward), not by time; and CaP-X
+    names dirs by outcome, so two attempts with the same outcome share one dir
+    and one of them is lost. Only the trial's own summary carries the loop
+    counters, and it is written once, after the last attempt.
+    """
+    tails = [t.get("summary_tail") or "" for t in (ep.get("turns") or [])
+             if isinstance(t, dict)]
+    tails = [t for t in tails if _LOOP_COUNTER.search(t)]
+    if not tails:
+        return ""
+    return max(tails, key=lambda t: int(_LOOP_COUNTER.findall(t)[-1]))
+
+
+def loop_attempts(ep: dict) -> int | None:
+    """Programs the model wrote in this episode (1 + regenerations), from the
+    loop's own counter; None if the episode has no final summary."""
+    m = _LOOP_COUNTER.findall(final_loop_log(ep))
+    return int(m[-1]) if m else None
+
+
+def final_attempt_error(ep: dict) -> str:
+    """The first error in the episode's final summary ("" if there is none).
+
+    CORRECTED 2026-12-01: despite the name, this is NOT
+    only the final attempt's error. CaP-X writes the summary once, after the
+    last attempt, and its Stderr field is "\\n\\n".join(stderr_history), the
+    stderr of EVERY attempt that produced any (capx/envs/trial.py). So a
+    non-empty result means some program in the episode raised. The one
+    exception is the simulator's time-limit error: the loop breaks on it
+    before the model is prompted, it is never appended to the history, and it
+    appears here only when no earlier attempt wrote to stderr. The model is
+    never shown it. Only the final attempt's Stdout is kept.
+    See scripts/supplement_checks.py, section 7.
+    """
+    tail = final_loop_log(ep)
+    last = tail.rsplit("Environment response:", 1)[-1]
+    m = ERROR_RE.search(last)
+    return m.group(0) if m else ""

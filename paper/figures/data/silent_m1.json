@@ -1,0 +1,812 @@
+[
+ {
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "failed_scenes": 24,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "failed_scenes": 16,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 20,
+  "time_limit_scenes": 9,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 26,
+  "time_limit_scenes": 14,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "failed_scenes": 18,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "failed_scenes": 10,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "failed_scenes": 27,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "failed_scenes": 29,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "failed_scenes": 28,
+  "raised_scenes": 17,
+  "time_limit_scenes": 17,
+  "raises": true,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 21,
+  "time_limit_scenes": 1,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "failed_scenes": 18,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "failed_scenes": 9,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "failed_scenes": 20,
+  "raised_scenes": 20,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 30,
+  "raises": true,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "failed_scenes": 8,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 30,
+  "raises": true,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "failed_scenes": 2,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "failed_scenes": 29,
+  "raised_scenes": 2,
+  "time_limit_scenes": 2,
+  "raises": true,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "failed_scenes": 29,
+  "raised_scenes": 29,
+  "time_limit_scenes": 29,
+  "raises": true,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "failed_scenes": 2,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "failed_scenes": 4,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "failed_scenes": 24,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 24,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 30,
+  "raises": true,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 7,
+  "time_limit_scenes": 3,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 24,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 30,
+  "raises": true,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "failed_scenes": 14,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "failed_scenes": 29,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "failed_scenes": 19,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 1,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "failed_scenes": 17,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 1,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 28,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "failed_scenes": 29,
+  "raised_scenes": 10,
+  "time_limit_scenes": 1,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "failed_scenes": 12,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "failed_scenes": 30,
+  "raised_scenes": 26,
+  "time_limit_scenes": 26,
+  "raises": true,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "failed_scenes": 4,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "failed_scenes": 28,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 0,
+  "time_limit_scenes": 0,
+  "raises": false,
+  "raises_excl_time_limit": false
+ },
+ {
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 0,
+  "raises": true,
+  "raises_excl_time_limit": true
+ },
+ {
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "failed_scenes": 30,
+  "raised_scenes": 30,
+  "time_limit_scenes": 23,
+  "raises": true,
+  "raises_excl_time_limit": true
+ }
+]

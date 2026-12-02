@@ -320,6 +320,109 @@ def _check_not_frozen(repo_id: str) -> None:
         )
 
 
+# --- The public release ----------------------------------------------------
+# Collection wrote one Hub repository per experiment. The release gathers all
+# of them in ONE public dataset, one folder ("arm") per experiment, so that a
+# single link carries the whole record. Scripts still name an experiment by the
+# repository it was collected into; open_store() maps that name to its arm and
+# reads the public copy. No token and no account are needed.
+
+#: The public dataset that holds every released trace.
+PUBLIC_REPO = "savoji/OpenCaP"
+
+#: Collection store -> arm of the public dataset.
+PUBLIC_ARMS = {
+    # the main evaluation: 21 models x 4 tasks x S1/S3/S4, 30 fixed scenes
+    "savoji/capx-ab-on-seeded": "main",
+    "savoji/capx-m1-seeded": "retry-loop",
+    "savoji/capx-framehint-seeded": "frame-hint",
+    "savoji/capx-oracle-seeded": "oracle",
+    # ten cells re-collected with one control released at a time
+    "savoji/capx-ctrl-replicate-seeded": "control-replicate",
+    "savoji/capx-ctrl-batch-seeded": "control-batch",
+    "savoji/capx-ctrl-prefix-seeded": "control-prefix",
+    # one serving or harness condition changed at a time
+    "savoji/capx-abl-baseline": "ablation-baseline",
+    "savoji/capx-abl-prefixon": "ablation-prefixon",
+    "savoji/capx-abl-batch8": "ablation-batch8",
+    "savoji/capx-abl-numpyoff": "ablation-numpyoff",
+    "savoji/capx-abl-bigcap-8192": "ablation-bigcap-8192",
+    "savoji/capx-abl-workers1": "ablation-workers1",
+    "savoji/capx-abl-sampled-t07": "ablation-sampled-t07",
+    # five samples per program at T=0.7
+    **{f"savoji/capx-nut-sampled-k{k}": f"sampled-nut-s1-k{k}"
+       for k in range(1, 6)},
+    **{f"savoji/capx-nut-sampled-cube_stack-s3-k{k}": f"sampled-stack-s3-k{k}"
+       for k in range(1, 6)},
+    # superseded collections (see FROZEN_STORES): kept as the record behind the
+    # paper's protocol findings, never a baseline
+    **{f"savoji/{n}": f"retired/{n}" for n in (
+        "capx-scaling-traces", "capx-ab-on", "capx-ab-off", "capx-promptfix",
+        "capx-entrypoint", "capx-oracle", "capx-host-check",
+        "capx-ab-on-h200", "capx-ab-off-h200", "capx-promptfix-h200",
+        "capx-entrypoint-h200", "capx-oracle-h200", "capx-ctrl-batch-h200",
+        "capx-ctrl-prefix-h200", "capx-ctrl-replicate-h200")},
+}
+
+#: Created for a run that never happened. They read as empty, as they always did.
+NEVER_COLLECTED = frozenset({
+    "savoji/capx-ab-off-seeded",
+    "savoji/capx-entrypoint-seeded",
+    "savoji/capx-promptfix-seeded",
+})
+
+
+def _released_arm(spec: str) -> str | None:
+    """The arm `spec` names ("" for a never-collected one), or None.
+
+    `opencap:ARM` names an arm directly; `hf:savoji/capx-...` is the name of
+    the repository the arm was collected into.
+    """
+    kind, _, rest = spec.partition(":")
+    if kind == "opencap":
+        if rest not in PUBLIC_ARMS.values():
+            raise ValueError(f"no arm {rest!r} in {PUBLIC_REPO}; arms: "
+                             f"{', '.join(PUBLIC_ARMS.values())}")
+        return rest
+    if kind == "hf":
+        return "" if rest in NEVER_COLLECTED else PUBLIC_ARMS.get(rest)
+    return None
+
+
+class ReleasedStore(LocalStore):
+    """Read-only view of one arm of the public dataset.
+
+    Reads a local snapshot if OPENCAP_DATA points at one, and otherwise
+    downloads the arm from the Hub once and reads the cached copy.
+    """
+
+    def __init__(self, arm: str):
+        self.arm = arm
+        self._root: Path | None = None
+
+    @property
+    def root(self) -> Path:
+        if self._root is None:
+            base = os.environ.get("OPENCAP_DATA")
+            if not base:
+                from huggingface_hub import snapshot_download
+
+                base = snapshot_download(PUBLIC_REPO, repo_type="dataset",
+                                         allow_patterns=f"arms/{self.arm}/**")
+            self._root = Path(base) / "arms" / self.arm
+            if not self._root.is_dir():
+                raise FileNotFoundError(f"{self._root} is not in the release")
+        return self._root
+
+    def list_paths(self):
+        return () if not self.arm else super().list_paths()
+
+    def _put(self, path: str, blob: bytes, message: str) -> None:
+        raise PermissionError(
+            f"the {PUBLIC_REPO} release is read-only. Collect into your own "
+            f"store instead: local:PATH or hf:USER/REPO.")
+
+
 class StoreUnreachable(RuntimeError):
     """The hub could not be asked, so no claim about collection is possible.
 
@@ -362,6 +465,9 @@ def store_exists(spec: str) -> bool:
     be asked. A False here is a claim about the collection, so it is only
     returned when the hub actually answered "no" -- see that exception.
     """
+    arm = _released_arm(spec)
+    if arm is not None:
+        return True      # released by construction; listing it needs no hub call
     kind, _, rest = spec.partition(":")
     if kind == "local":
         return Path(rest).exists()
@@ -380,7 +486,7 @@ def store_exists(spec: str) -> bool:
         # once we know the credentials work.
         _check_credentials(spec)
         return False
-    raise ValueError(f"unknown store spec {spec!r}; use local:PATH or hf:REPO")
+    raise ValueError(f"unknown store spec {spec!r}; use local:PATH, hf:REPO or opencap:ARM")
 
 
 def _check_credentials(spec: str) -> None:
@@ -405,17 +511,21 @@ def _unreachable_msg(spec: str, e: Exception) -> str:
         f"credentials ({type(e).__name__}: {e}).\n"
         f"Every PRIVATE store would read as absent, which is NOT the same as "
         f"uncollected -- the hub returns 401 for both. Refusing to report.\n"
-        f"Fix the token (`hf auth login`, or set HF_TOKEN) and re-run. The "
-        f"project's token was flagged for rotation on 2026-10-04, so a dead "
-        f"local token is the expected cause."
+        f"Fix the token (`hf auth login`, or set HF_TOKEN) and re-run."
     )
 
 
 def open_store(spec: str) -> TraceStore:
-    """`local:/path/to/dir` or `hf:user/repo`."""
+    """`local:/path/to/dir`, `hf:user/repo`, or `opencap:ARM` for a released arm.
+
+    An `hf:` name that was released resolves to its arm of PUBLIC_REPO.
+    """
+    arm = _released_arm(spec)
+    if arm is not None:
+        return ReleasedStore(arm)
     kind, _, rest = spec.partition(":")
     if kind == "local":
         return LocalStore(rest)
     if kind == "hf":
         return HFStore(rest)
-    raise ValueError(f"unknown store spec {spec!r}; use local:PATH or hf:REPO")
+    raise ValueError(f"unknown store spec {spec!r}; use local:PATH, hf:REPO or opencap:ARM")

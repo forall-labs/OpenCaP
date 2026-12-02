@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use OpenCaP, please cite it as below."
-title: "OpenCaP: How Open-Weight Models Fail at Writing Robot Code"
+title: "What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment"
 authors:
   - family-names: Pakdamansavoji
     given-names: Sajjad

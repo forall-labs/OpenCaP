@@ -1048,6 +1048,7 @@ def gapclosing_rows() -> list[tuple[str, str, str]]:
     import json
     import math
     from opencap.store import StoreUnreachable, open_store, store_exists
+    from opencap.results import loop_attempts
 
     def sign_p(up: int, down: int) -> float:
         n = up + down
@@ -1230,19 +1231,26 @@ def gapclosing_rows() -> list[tuple[str, str, str]]:
                 m1[(c.model, c.task)] = {e.get("state_id"): bool(e.get("success"))
                                          for e in eps}
                 for e in eps:
-                    t = e.get("turns")
-                    n = len(t) if isinstance(t, list) else 0
+                    # the loop's own counter, not len(turns): `turns` holds
+                    # outcome-named trial dirs, so same-outcome attempts share
+                    # one dir (785 look multi-turn that way, 1,164 really are)
+                    n = loop_attempts(e)
+                    if n is None:
+                        t = e.get("turns")
+                        n = len(t) if isinstance(t, list) else 0
                     turn_hist[n] = turn_hist.get(n, 0) + 1
-                    if e.get("turns_used") != n:
+                    if e.get("turns_used") in (None, 0):
                         dead += 1
             total = sum(turn_hist.values())
             multi = sum(v for k, v in turn_hist.items() if k > 1)
             out.append((
                 "The M1 multi-turn loop engaged, so its numbers are about feedback",
                 "STANDS",
-                f"{multi} of {total} episodes took more than one turn "
-                f"({multi / max(total, 1):.1%}), up to {max(turn_hist)} turns. "
-                f"READ len(turns): the `turns_used` field is declared in "
+                f"{multi} of {total} episodes wrote more than one program "
+                f"({multi / max(total, 1):.1%}), up to {max(turn_hist)}. "
+                f"READ the loop's counter (Num Code Blocks in the final "
+                f"summary), not len(turns), which counts outcome-named trial "
+                f"dirs. The `turns_used` field is declared in "
                 f"opencap/schema.py with a default of 0 and was assigned by nothing, "
                 f"so it reads 0 on {dead} of {total} episodes -- and the handoff "
                 f"told the pod to 'report turns_used above all: if the loop never "

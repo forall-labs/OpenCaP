@@ -43,6 +43,7 @@ except AttributeError:  # pragma: no cover
 
 from opencap.analysis import mcnemar, wilson  # noqa: E402
 from opencap.models import BY_KEY  # noqa: E402
+from opencap.results import loop_attempts  # noqa: E402
 from opencap.store import (StoreUnreachable, open_store,  # noqa: E402
                          store_exists)
 
@@ -60,10 +61,17 @@ def band_of(model: str) -> str:
 
 
 def turns_of(ep: dict) -> int:
-    """How many turns this episode actually took.
+    """How many programs the model wrote in this episode.
 
-    `turns_used` is a dead field (always 0). The turn list is the measurement.
+    `turns_used` is a dead field (always 0), and len(turns) is not the answer
+    either: it counts trial dirs, which CaP-X names by outcome, so attempts
+    with the same outcome share a dir (785 episodes look multi-turn that way,
+    against 1,164 by the loop's own counter). Read the counter; fall back to
+    the dir count only for an episode with no final summary.
     """
+    n = loop_attempts(ep)
+    if n is not None:
+        return n
     t = ep.get("turns")
     return len(t) if isinstance(t, list) else 0
 
@@ -93,7 +101,7 @@ def engagement(m1: dict) -> None:
         for e in eps.values():
             n = turns_of(e)
             hist[n] += 1
-            if e.get("turns_used") not in (None, n):
+            if e.get("turns_used") in (None, 0):
                 dead += 1
             b = by_band[band_of(model)]
             b[0] += 1 if n > 1 else 0
@@ -105,11 +113,12 @@ def engagement(m1: dict) -> None:
     print("  turns per episode: " + ", ".join(
         f"{k}:{v}" for k, v in sorted(hist.items())))
     if dead:
-        print(f"\n  the stored `turns_used` field disagrees with the turn list "
-              f"on {dead} of {total} episodes.")
+        print(f"\n  the stored `turns_used` field is 0 or missing on {dead} "
+              f"of {total} episodes.")
         print( "  It is a DEAD FIELD -- declared with a default of 0 and never")
-        print( "  assigned. Read len(turns). run_cell.py now derives it from")
-        print( "  the same read so future runs cannot disagree.")
+        print( "  assigned. Counted here from the loop's own counter (Num Code")
+        print( "  Blocks in the final summary), not len(turns), which counts")
+        print( "  outcome-named trial dirs and merges same-outcome attempts.")
     print(f"\n  {'band':<8}{'episodes':>10}{'multi-turn':>12}{'share':>9}")
     print("  " + "-" * 37)
     for name, _, _ in BANDS:

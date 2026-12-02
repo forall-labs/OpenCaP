@@ -1,0 +1,3990 @@
+[
+ {
+  "tier": "S1",
+  "pid": "016f6392e871",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "call_signature",
+   "post_release_retreat"
+  ],
+  "families": [
+   "INTERFACE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "06788121c5ac",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "api_rebound",
+   "call_signature",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "0e0d6365d8ae",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "gripper_order",
+   "missing_action",
+   "stale_read",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "0fa31bc12c81",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "never_invoked",
+   "object_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "0feeed1b6e4a",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "143db90b314a",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_action",
+   "syntax"
+  ],
+  "families": [
+   "SEMANTIC",
+   "SYNTAX"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "182bce0f3411",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "1969e3eebd73",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "spurious_move"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "202d7235339e",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "api_rebound",
+   "missing_coverage",
+   "syntax"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "SYNTAX"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "203ec1356c6e",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "spurious_move",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "28da0e2b6638",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "2959a48311b6",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "29b073a0e4f3",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "api_rebound",
+   "approach_param",
+   "missing_action",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "354e3ade0228",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "api_rebound",
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "object_name",
+   "syntax"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "SYNTAX"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "3bd536fcbb88",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "41168a8604cf",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "43095d10c293",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "49b442823ed4",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "gripper_order",
+   "post_release_retreat",
+   "stale_read",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "4b1984c7e64d",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "spurious_move"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "53322897bc04",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "api_rebound",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "57234b798b89",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "596af49dbfc0",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "5c33ddefc93f",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "spurious_move",
+   "unbound_name"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "616993ccfad3",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "gripper_order",
+   "never_invoked",
+   "syntax",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "SYNTAX"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "6455261487f0",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "api_rebound",
+   "missing_coverage",
+   "syntax"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "SYNTAX"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "65ceca4e9cdb",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "stale_read"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "66b818dc7474",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "692ff5246487",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "6a1443eea0cc",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "object_name"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "6a98c7c543d8",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "718915ea2b1a",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "post_release_retreat",
+   "stale_read"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "72b308ae20c1",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "gripper_order",
+   "object_name",
+   "spurious_move",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "7993b2d06474",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "never_invoked",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "7a333ab97785",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "81ee85d0f933",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param"
+  ],
+  "families": [
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "8342c9b02e4a",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "885695a8c1ba",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "88c506d29d99",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "gripper_order",
+   "missing_action",
+   "post_release_retreat",
+   "stale_read",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "8a7b8a9113ba",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "8c045a27c831",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "90b045d2103b",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "syntax",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "SYNTAX"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "9aa8b5eb8b62",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "missing_coverage",
+   "object_name"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "9c02bbf8000b",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "9fec67c20d20",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "gripper_order",
+   "object_name",
+   "stale_read",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "a734cf837029",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "spurious_move"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "a86bb6608456",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "api_rebound",
+   "approach_param",
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "acb91dfbfdf3",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "afc6b311aed3",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "b21323ef80f7",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "syntax",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "SYNTAX"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "b296d8967481",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "b6a608c42e2c",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "b722ec980ef2",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "b7fa7bcdd8d0",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "bca76f283040",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "never_invoked",
+   "object_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "c05383192094",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "object_name",
+   "spurious_move",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "c0c896f94222",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "post_release_retreat",
+   "stale_read",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "c3db4fcecebf",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "c5ddb94e26f2",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "d5fcf1e81967",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "gripper_order",
+   "stale_read",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "d664c03db81d",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "d7d45f9310bc",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "d95f866f69e8",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "d99d119f5f06",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "dc702b55fff8",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "gripper_order",
+   "never_invoked",
+   "object_name",
+   "spurious_move",
+   "stale_read",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "dcf251c02bbf",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "e19d3ded68a0",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "never_invoked",
+   "object_name",
+   "syntax",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "SYNTAX",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "e7356f7f0021",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "post_release_retreat"
+  ],
+  "families": [
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "eabe08645dd3",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "fa2f9b908fc4",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S1",
+  "pid": "ffb459024b50",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "gripper_order",
+   "never_invoked",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": null
+ },
+ {
+  "tier": "S3",
+  "pid": "06b68fa31277",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "spurious_move",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "1615f484e1d4",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "mock_shadowing"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "1aaf84e17e73",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "gripper_order",
+   "missing_coverage",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "1b1194586306",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "never_invoked",
+   "object_name",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "1ed3022e60f1",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "2200a4c262bb",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "object_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "2d86062c6393",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "never_invoked",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "2fe557f71884",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "2ffc9c9363da",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "object_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "3051de8b17ec",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "mock_shadowing",
+   "never_invoked",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "33f3600bd8db",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "3bc7d7a9acff",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "mock_shadowing",
+   "spurious_move",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "3d585aa0ccda",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "object_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "3e80e106a025",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "missing_action",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "4049723417fb",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "46fd1f9f36c0",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "never_invoked",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": "L5_rejected_on_bar"
+ },
+ {
+  "tier": "S3",
+  "pid": "48503330011d",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "never_invoked",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "54fed28afbcb",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "spurious_move",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "5a20c6f07eba",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "missing_action",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "5bb2ec5b64cb",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "missing_action",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "5f7407b7669f",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "622e7caca7a0",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [],
+  "families": [],
+  "level": "L4_scene_limited"
+ },
+ {
+  "tier": "S3",
+  "pid": "649138915149",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "gripper_order",
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "662fcee57f3d",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "697325f29774",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "never_invoked",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "697427548209",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "gripper_order",
+   "never_invoked",
+   "object_name",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "6ae1d8fb0961",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "missing_coverage",
+   "unbound_name"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "704590195b07",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "gripper_order",
+   "missing_action",
+   "never_invoked",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "7287ddc54038",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "never_invoked",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "7f5b4f9f686c",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "call_signature",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "80af6268d659",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "81892841f288",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "863aab6689bb",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "8a4d6d5da5f7",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "8c20bcd8b218",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "8fac3edf34a8",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "mock_shadowing",
+   "never_invoked",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "90a54316910a",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "95afcc1bc880",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "api_rebound",
+   "call_signature",
+   "missing_action",
+   "never_invoked"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "9a7b8e03358b",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "9fdb40c8141e",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "missing_coverage",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "a01b0d01f411",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [],
+  "families": [],
+  "level": "L4_scene_limited"
+ },
+ {
+  "tier": "S3",
+  "pid": "a392507f8786",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "a55678162d56",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "never_invoked",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "a957393564f8",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "acc92b102fcb",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "ae0ca05cc167",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "object_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "ae2280badf68",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "b73fb6998209",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "missing_coverage",
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "b9a6c83ddbc4",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "mock_shadowing",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "bd4e1cc0f940",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "never_invoked"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "bfd5aa0bc9dd",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "gripper_order",
+   "missing_action",
+   "object_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "c1fbfd045ada",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "unbound_name"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "c587df23051b",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "never_invoked",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "c72fac2e18a4",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "mock_shadowing",
+   "never_invoked",
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "c75ef325c52b",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_coverage",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "c9e843714e73",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_coverage",
+   "spurious_move",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "c9fcfe669821",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "cda172f00f81",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "gripper_order",
+   "mock_shadowing",
+   "never_invoked",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "ce4636e75057",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "never_invoked",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "ce924ec02d95",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "d4ebb1df7a93",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "missing_action",
+   "never_invoked",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "d6a3ee48742f",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "mock_shadowing",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_rejected_on_bar"
+ },
+ {
+  "tier": "S3",
+  "pid": "d8ef6f1031d6",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "d990d4d0af61",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "never_invoked",
+   "object_name"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "da8f1cfc64d3",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "mock_shadowing",
+   "never_invoked",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "e4a5155486d6",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "e99032108cea",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "syntax"
+  ],
+  "families": [
+   "SEMANTIC",
+   "SYNTAX"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "ec1b40f975df",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_coverage",
+   "never_invoked",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "ee3706141f00",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "efba88f0525f",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "spurious_move",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "f0492209f7af",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_coverage",
+   "never_invoked",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "f6c26e2e1a4c",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "f7026e3d3ab2",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "never_invoked",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "f8f3f968f262",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "spurious_move",
+   "unbound_name"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "f9a22ee2b2bd",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "frame_convention",
+   "gripper_order",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S3",
+  "pid": "fd4af17ffd8e",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "object_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S3",
+  "pid": "ff0a2287c71a",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "gripper_order",
+   "missing_action",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "003de971e81e",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "gripper_order",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "05b3b9f8b441",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "call_signature",
+   "frame_convention",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "0a293a28fae7",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "missing_action",
+   "mock_shadowing",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "0b8bbf0e65f5",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "never_invoked",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "0c60ac0a3d53",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "never_invoked",
+   "spurious_move",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "0ce25e116c56",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "gripper_order",
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "126b2e1a4430",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "12e2fa52a622",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "missing_coverage",
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "1affa03d175d",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature"
+  ],
+  "families": [
+   "INTERFACE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "1d66ee3f44bd",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "26e50e0c9e58",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "28992adf699f",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "gripper_order",
+   "never_invoked",
+   "object_name",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "298739c89a01",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "missing_action"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "30bb9fbb5770",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "object_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "329213a9ebde",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "39098985d87a",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "3bf9b1ee4d1c",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "3e958e6b91ee",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "frame_convention",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "40eca88ba1ba",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "missing_action"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "416dfce48dd5",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "call_signature",
+   "never_invoked",
+   "spurious_move",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "4188de150af7",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "missing_action"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "423138dfac40",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_coverage"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "4793076ef262",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "47bad0114641",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "spurious_move",
+   "syntax",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "SYNTAX",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "50ea8330051b",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_action"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "515afb587a0a",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "522275947c25",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "545263179f09",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "56c9372211fc",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "never_invoked",
+   "spurious_move"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "5aef5798c054",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "5bfe1aa50f21",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "unbound_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "646c510c58bc",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "6a6e6b62fdc8",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_coverage",
+   "never_invoked",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "6d1b676640d9",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "6f0825480600",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "never_invoked"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "6f8eb7df619f",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "missing_coverage",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "7190a3def551",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "753196deb4c3",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "gripper_order",
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "778457d0440d",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "gripper_order",
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "7c3e32891c68",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "7d93a13e528b",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "gripper_order",
+   "never_invoked",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "846a4edcad10",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "85820d975a6f",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "8af439b9b192",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "never_invoked",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "96864245c131",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_coverage"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "9bccb5454081",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "a43a0721c1e8",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "b175d948ab4c",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "gripper_order",
+   "never_invoked",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "b1a0689ebf52",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "call_signature",
+   "frame_convention",
+   "unbound_name"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "b72a1f1d7dbc",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "never_invoked",
+   "unbound_name"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "b97e2b344a8c",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "bac85aa92879",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "mock_shadowing",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "bbe65f6b9b74",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "missing_coverage",
+   "unbound_name"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "bf827d8fe70a",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "never_invoked",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "ca11e1541c25",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "missing_coverage",
+   "never_invoked"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "cc162eaaef02",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "ce41a3d24584",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "cf6f40a849e4",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "d40319cf2da6",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "frame_convention",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "d76ce5907ee8",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "mock_shadowing",
+   "never_invoked",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "d79708c148a5",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tags": [
+   "frame_convention",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "d7a40bf9acf1",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "call_signature",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "d8e4b0bd6779",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "missing_action",
+   "object_name",
+   "unbound_name"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "daef541efb5d",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "deb840787b76",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "df966fca4c48",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "frame_convention",
+   "syntax",
+   "unbound_name",
+   "wrong_formula",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "SYNTAX",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "e009dfad75c4",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tags": [
+   "call_signature",
+   "frame_convention",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "e1b9d07c1724",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tags": [
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "e1cf1ab8a2a5",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "e552be918689",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "missing_action",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "e7948a6068ca",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "missing_action"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "e9789142dc06",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tags": [
+   "approach_param",
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "f248aee8ff2c",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "tags": [
+   "frame_convention",
+   "missing_action",
+   "never_invoked",
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "fafa1ac500c5",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tags": [
+   "missing_action",
+   "never_invoked"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "fb608632462b",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tags": [
+   "missing_coverage",
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L3_edit"
+ },
+ {
+  "tier": "S4",
+  "pid": "fb94940768c1",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "tags": [
+   "call_signature",
+   "missing_action",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "level": "L5_shared_reference"
+ },
+ {
+  "tier": "S4",
+  "pid": "fcaa01f29320",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tags": [
+   "approach_param",
+   "call_signature",
+   "frame_convention",
+   "unbound_name",
+   "wrong_formula"
+  ],
+  "families": [
+   "FRAME",
+   "INTERFACE",
+   "SEMANTIC",
+   "TRAJECTORY"
+  ],
+  "level": "L3_edit"
+ }
+]

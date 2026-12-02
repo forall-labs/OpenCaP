@@ -1,6 +1,7 @@
 import re
 import os
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -2732,6 +2733,7 @@ class TestTheWorkLandsOnTheCardYouNamed(unittest.TestCase):
         self.assertIn('export MUJOCO_EGL_DEVICE_ID="$GPU"', after)
 
 
+@unittest.skipUnless(shutil.which("setsid"), "the supervisor scripts need Linux setsid")
 class TestWatchdogSurvivesWhatTheSupervisorCannot(unittest.TestCase):
     """cron puts the supervisor back when the sweep takes IT.
 

@@ -1,0 +1,7 @@
+{
+ "_source": "first sentence of the 'Goal:' line of each task's PROMPT in cap-x capx/envs/tasks/franka/{franka_lift,franka_pick_place,franka_spill_wipe,franka_nut_assembly}.py",
+ "cube_lifting": "pick up the red cube and lift it.",
+ "cube_stack": "Pick up the red cube and gently stack it on top of the green cube, then release it.",
+ "spill_wipe": "wipe up the 'brown spill'.",
+ "nut_assembly": "grasp and insert the `square nut` with its handle onto the small `square peg`."
+}

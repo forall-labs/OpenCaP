@@ -1,0 +1,1961 @@
+[
+ {
+  "name": "task_cube_lifting",
+  "config": "env_configs/human_oracle_code/robosuite/franka_robosuite_cube_lifting_privileged_oracle.yaml",
+  "trial": 1,
+  "code": null,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false
+ },
+ {
+  "name": "task_cube_stack",
+  "config": "env_configs/human_oracle_code/robosuite/franka_robosuite_cube_stack_privileged_oracle.yaml",
+  "trial": 1,
+  "code": null,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false
+ },
+ {
+  "name": "task_spill_wipe",
+  "config": "env_configs/human_oracle_code/robosuite/franka_robosuite_spill_wipe_privileged_oracle.yaml",
+  "trial": 1,
+  "code": null,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ],
+   "top": [
+    [
+     0.32,
+     0.0,
+     1.85
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    42
+   ]
+  },
+  "vision": false
+ },
+ {
+  "name": "task_nut_assembly",
+  "config": "env_configs/human_oracle_code/robosuite/franka_robosuite_nut_assembly_privileged_oracle.yaml",
+  "trial": 1,
+  "code": null,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ]
+  },
+  "vision": false
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_privileged.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false,
+  "pid": "b722ec980ef2",
+  "model": "qwen35-4b",
+  "tier": "S1",
+  "tags": [
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "lift_wrong_target__orig",
+  "code": "import numpy as np\n\n# Get the pose of the red cube\nred_cube_pose = get_object_pose(\"red cube\")\nposition = red_cube_pose[0]\nquaternion = red_cube_pose[1]\n\n# Sample a grasp pose for the red cube\ngrasp_pose = sample_grasp_pose(\"red cube\")\ngrasp_position = grasp_pose[0]\ngrasp_quaternion = grasp_pose[1]\n\n# Open the gripper\nopen_gripper()\n\n# Move to the grasp position with approach\ngoto_pose(grasp_position, grasp_quaternion, z_approach=0.1)\n\n# Close the gripper to grasp the object\nclose_gripper()\n\n# Move to the object's position with approach to lift it\nlift_position = position\nlift_quaternion = (0, 0, 1, 0)  # Gripper down orientation\ngoto_pose(lift_position, lift_quaternion, z_approach=0.1)\n\n# Close the gripper to lift the object\nclose_gripper()",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_privileged.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false,
+  "pid": "b722ec980ef2",
+  "model": "qwen35-4b",
+  "tier": "S1",
+  "tags": [
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "lift_wrong_target__fix",
+  "code": "import numpy as np\n\n# Get the pose of the red cube\nred_cube_pose = get_object_pose(\"red cube\")\nposition = red_cube_pose[0]\nquaternion = red_cube_pose[1]\n\n# Sample a grasp pose for the red cube\ngrasp_pose = sample_grasp_pose(\"red cube\")\ngrasp_position = grasp_pose[0]\ngrasp_quaternion = grasp_pose[1]\n\n# Open the gripper\nopen_gripper()\n\n# Move to the grasp position with approach\ngoto_pose(grasp_position, grasp_quaternion, z_approach=0.1)\n\n# Close the gripper to grasp the object\nclose_gripper()\n\n# Move to the object's position with approach to lift it\nlift_position = grasp_position + np.array([0, 0, 0.2])\nlift_quaternion = grasp_quaternion\ngoto_pose(lift_position, lift_quaternion, z_approach=0.1)\n\n# Close the gripper to lift the object\nclose_gripper()",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/spill_wipe/franka_robosuite_spill_wipe_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ],
+   "top": [
+    [
+     0.32,
+     0.0,
+     1.85
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    42
+   ]
+  },
+  "vision": true,
+  "pid": "cc162eaaef02",
+  "model": "qwen35-27b",
+  "tier": "S4",
+  "tags": [
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "wipe_frame__orig",
+  "code": "import numpy as np\n\n# Get current observation\nobs = get_observation()\nrgb_image = obs[\"robot0_robotview\"][\"images\"][\"rgb\"]\n\n# Use Molmo to locate the brown spill\npoint_result = point_prompt_molmo(rgb_image, \"brown spill\")\nspill_point = point_result.get(\"brown spill\", (None, None))\n\nif spill_point[0] is None or spill_point[1] is None:\n    raise RuntimeError(\"Failed to locate the brown spill.\")\n\n# Use SAM3 with point prompt to segment the spill\nsegmentation_results = segment_sam3_point_prompt(rgb_image, spill_point)\n\nif not segmentation_results:\n    raise RuntimeError(\"Failed to segment the brown spill.\")\n\n# Extract mask and compute bounding box in pixel coordinates\nmask = segmentation_results[0][\"mask\"]\ny_indices, x_indices = np.where(mask)\n\nif len(x_indices) == 0:\n    raise RuntimeError(\"Spill mask is empty.\")\n\nx_min, x_max = x_indices.min(), x_indices.max()\ny_min, y_max = y_indices.min(), y_indices.max()\n\n# Get camera intrinsics and extrinsics\nintrinsics = obs[\"robot0_robotview\"][\"intrinsics\"]\npose_mat = obs[\"robot0_robotview\"][\"pose_mat\"]\n\n# Function to unproject pixel to 3D point on z=0 plane\ndef pixel_to_3d(x, y, z=0.0):\n    fx, fy = intrinsics[0, 0], intrinsics[1, 1]\n    cx, cy = intrinsics[0, 2], intrinsics[1, 2]\n    \n    # Normalize pixel coordinates\n    x_norm = (x - cx) / fx\n    y_norm = (y - cy) / fy\n    \n    # Ray direction in camera frame\n    ray = np.array([x_norm, y_norm, 1.0])\n    \n    # Transform to world frame using extrinsics (pose_mat is camera extrinsic: world_to_camera)\n    # We need camera_to_world, which is the inverse of pose_mat\n    cam_to_world = np.linalg.inv(pose_mat)\n    \n    # Ray origin in world frame (camera position)\n    ray_origin = cam_to_world[:3, 3]\n    # Ray direction in world frame\n    ray_dir = cam_to_world[:3, :3] @ ray\n    ray_dir = ray_dir / np.linalg.norm(ray_dir)\n    \n    # Intersect with z = 0 plane\n    if abs(ray_dir[2]) < 1e-6:\n        return None\n    \n    t = (z - ray_origin[2]) / ray_dir[2]\n    point_3d = ray_origin + t * ray_dir\n    return point_3d\n\n# Compute 3D bounds of the spill on z=0 plane\ncorners = [\n    pixel_to_3d(x_min, y_min),\n    pixel_to_3d(x_max, y_min),\n    pixel_to_3d(x_min, y_max),\n    pixel_to_3d(x_max, y_max),\n]\n\nvalid_corners = [c for c in corners if c is not None]\nif len(valid_corners) < 4:\n    raise RuntimeError(\"Could not compute valid 3D bounds for the spill.\")\n\nx_coords = [c[0] for c in valid_corners]\ny_coords = [c[1] for c in valid_corners]\n\nx_min_3d, x_max_3d = min(x_coords), max(x_coords)\ny_min_3d, y_max_3d = min(y_coords), max(y_coords)\n\n# Define wiping path: small back-and-forth motions within the spill bounds\n# Use a grid of points to cover the area with small steps\nstep_size = 0.02  # 2 cm steps\nx_positions = np.arange(x_min_3d, x_max_3d, step_size)\ny_positions = np.arange(y_min_3d, y_max_3d, step_size)\n\n# Orientation: downward facing (0,0,1,0) wxyz -> actually (1,0,0,0) is identity, \n# but the problem says (0,0,1,0) wxyz. Let's interpret as w=0, x=0, y=0, z=1? \n# Wait, standard wxyz: (w, x, y, z). Downward facing usually means z-axis points down.\n# If the robot's z-axis points down, then orientation is (1, 0, 0, 0) for identity if z is down.\n# But the problem explicitly says: \"downward-facing orientation (0,0,1,0 wxyz)\".\n# This likely means w=0, x=0, y=1, z=0? That doesn't make sense for a unit quaternion.\n# Let's re-read: \"downward-facing orientation (0,0,1,0 wxyz)\". \n# Perhaps it's a typo and they mean (1,0,0,0) for identity (if z is down) or (0,0,0,1) for 180 deg around z?\n# Actually, a common downward orientation (z-axis pointing down) in wxyz is (1, 0, 0, 0) if the default is z-up.\n# But if the default is z-down, then (1,0,0,0) is already downward.\n# Given the ambiguity, and the explicit instruction, I will use (1, 0, 0, 0) as the identity, \n# but the problem says (0,0,1,0). Let's assume they mean w=0, x=0, y=1, z=0? That's not unit.\n# Wait, maybe it's (w, x, y, z) = (0, 0, 1, 0) -> that's a 180 degree rotation around y-axis? \n# But that would make z point up if originally down.\n# Let's stick to the literal: quaternion = [0, 0, 1, 0] -> but that's not unit. \n# Actually, [0,0,1,0] has norm 1. It represents a 180 degree rotation around the y-axis.\n# If the default orientation has z pointing up, then rotating 180 around y makes z point down.\n# So we'll use [0, 0, 1, 0] as instructed.\n\nquaternion = np.array([0.0, 0.0, 1.0, 0.0])\n\n# Generate wiping points: zig-zag pattern\nwipe_points = []\nfor i, y in enumerate(y_positions):\n    if i % 2 == 0:\n        x_seq = np.arange(x_min_3d, x_max_3d, step_size)\n    else:\n        x_seq = np.arange(x_max_3d, x_min_3d, -step_size)\n    for x in x_seq:\n        wipe_points.append(np.array([x, y, 0.0]))\n\n# Move to each point with the specified orientation\nfor pos in wipe_points:\n    joints = solve_ik(pos, quaternion)\n    move_to_joints(joints)",
+  "keys": {
+   "every": 25,
+   "cam": "table"
+  }
+ },
+ {
+  "config": "env_configs/spill_wipe/franka_robosuite_spill_wipe_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ],
+   "top": [
+    [
+     0.32,
+     0.0,
+     1.85
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    42
+   ]
+  },
+  "vision": true,
+  "pid": "cc162eaaef02",
+  "model": "qwen35-27b",
+  "tier": "S4",
+  "tags": [
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "wipe_frame__fix",
+  "code": "import numpy as np\n\n# Get current observation\nobs = get_observation()\nrgb_image = obs[\"robot0_robotview\"][\"images\"][\"rgb\"]\n\n# Use Molmo to locate the brown spill\npoint_result = point_prompt_molmo(rgb_image, \"brown spill\")\nspill_point = point_result.get(\"brown spill\", (None, None))\n\nif spill_point[0] is None or spill_point[1] is None:\n    raise RuntimeError(\"Failed to locate the brown spill.\")\n\n# Use SAM3 with point prompt to segment the spill\nsegmentation_results = segment_sam3_point_prompt(rgb_image, spill_point)\n\nif not segmentation_results:\n    raise RuntimeError(\"Failed to segment the brown spill.\")\n\n# Extract mask and compute bounding box in pixel coordinates\nmask = segmentation_results[0][\"mask\"]\ny_indices, x_indices = np.where(mask)\n\nif len(x_indices) == 0:\n    raise RuntimeError(\"Spill mask is empty.\")\n\nx_min, x_max = x_indices.min(), x_indices.max()\ny_min, y_max = y_indices.min(), y_indices.max()\n\n# Get camera intrinsics and extrinsics\nintrinsics = obs[\"robot0_robotview\"][\"intrinsics\"]\npose_mat = obs[\"robot0_robotview\"][\"pose_mat\"]\n\n# Function to unproject pixel to 3D point on z=0 plane\ndef pixel_to_3d(x, y, z=0.0):\n    fx, fy = intrinsics[0, 0], intrinsics[1, 1]\n    cx, cy = intrinsics[0, 2], intrinsics[1, 2]\n    \n    # Normalize pixel coordinates\n    x_norm = (x - cx) / fx\n    y_norm = (y - cy) / fy\n    \n    # Ray direction in camera frame\n    ray = np.array([x_norm, y_norm, 1.0])\n    \n    # Transform to world frame using extrinsics (pose_mat is camera extrinsic: world_to_camera)\n    # We need camera_to_world, which is the inverse of pose_mat\n    cam_to_world = pose_mat\n    \n    # Ray origin in world frame (camera position)\n    ray_origin = cam_to_world[:3, 3]\n    # Ray direction in world frame\n    ray_dir = cam_to_world[:3, :3] @ ray\n    ray_dir = ray_dir / np.linalg.norm(ray_dir)\n    \n    # Intersect with z = 0 plane\n    if abs(ray_dir[2]) < 1e-6:\n        return None\n    \n    t = (z - ray_origin[2]) / ray_dir[2]\n    point_3d = ray_origin + t * ray_dir\n    return point_3d\n\n# Compute 3D bounds of the spill on z=0 plane\ncorners = [\n    pixel_to_3d(x_min, y_min),\n    pixel_to_3d(x_max, y_min),\n    pixel_to_3d(x_min, y_max),\n    pixel_to_3d(x_max, y_max),\n]\n\nvalid_corners = [c for c in corners if c is not None]\nif len(valid_corners) < 4:\n    raise RuntimeError(\"Could not compute valid 3D bounds for the spill.\")\n\nx_coords = [c[0] for c in valid_corners]\ny_coords = [c[1] for c in valid_corners]\n\nx_min_3d, x_max_3d = min(x_coords), max(x_coords)\ny_min_3d, y_max_3d = min(y_coords), max(y_coords)\n\n# Define wiping path: small back-and-forth motions within the spill bounds\n# Use a grid of points to cover the area with small steps\nstep_size = 0.02  # 2 cm steps\nx_positions = np.arange(x_min_3d, x_max_3d, step_size)\ny_positions = np.arange(y_min_3d, y_max_3d, step_size)\n\n# Orientation: downward facing (0,0,1,0) wxyz -> actually (1,0,0,0) is identity, \n# but the problem says (0,0,1,0) wxyz. Let's interpret as w=0, x=0, y=0, z=1? \n# Wait, standard wxyz: (w, x, y, z). Downward facing usually means z-axis points down.\n# If the robot's z-axis points down, then orientation is (1, 0, 0, 0) for identity if z is down.\n# But the problem explicitly says: \"downward-facing orientation (0,0,1,0 wxyz)\".\n# This likely means w=0, x=0, y=1, z=0? That doesn't make sense for a unit quaternion.\n# Let's re-read: \"downward-facing orientation (0,0,1,0 wxyz)\". \n# Perhaps it's a typo and they mean (1,0,0,0) for identity (if z is down) or (0,0,0,1) for 180 deg around z?\n# Actually, a common downward orientation (z-axis pointing down) in wxyz is (1, 0, 0, 0) if the default is z-up.\n# But if the default is z-down, then (1,0,0,0) is already downward.\n# Given the ambiguity, and the explicit instruction, I will use (1, 0, 0, 0) as the identity, \n# but the problem says (0,0,1,0). Let's assume they mean w=0, x=0, y=1, z=0? That's not unit.\n# Wait, maybe it's (w, x, y, z) = (0, 0, 1, 0) -> that's a 180 degree rotation around y-axis? \n# But that would make z point up if originally down.\n# Let's stick to the literal: quaternion = [0, 0, 1, 0] -> but that's not unit. \n# Actually, [0,0,1,0] has norm 1. It represents a 180 degree rotation around the y-axis.\n# If the default orientation has z pointing up, then rotating 180 around y makes z point down.\n# So we'll use [0, 0, 1, 0] as instructed.\n\nquaternion = np.array([0.0, 0.0, 1.0, 0.0])\n\n# Generate wiping points: zig-zag pattern\nwipe_points = []\nfor i, y in enumerate(y_positions):\n    if i % 2 == 0:\n        x_seq = np.arange(x_min_3d, x_max_3d, step_size)\n    else:\n        x_seq = np.arange(x_max_3d, x_min_3d, -step_size)\n    for x in x_seq:\n        wipe_points.append(np.array([x, y, 0.0]))\n\n# Move to each point with the specified orientation\nfor pos in wipe_points:\n    joints = solve_ik(pos, quaternion)\n    move_to_joints(joints)",
+  "keys": {
+   "every": 25,
+   "cam": "table"
+  }
+ },
+ {
+  "config": "env_configs/spill_wipe/franka_robosuite_spill_wipe_privileged.yaml",
+  "trial": 6,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ],
+   "top": [
+    [
+     0.32,
+     0.0,
+     1.85
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    42
+   ]
+  },
+  "vision": false,
+  "pid": "66b818dc7474",
+  "model": "qwen3-32b",
+  "tier": "S1",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   6
+  ],
+  "name": "wipe_coverage__orig",
+  "code": "import numpy as np\n\n# Get the pose and bounding box extent of the 'brown spill'\nspill_position, _, spill_bbox_extent = get_object_pose(\"brown spill\", return_bbox_extent=True)\n\n# Extract min and max x and y bounds for wiping\nx_min = spill_position[0] - spill_bbox_extent[0] / 2\nx_max = spill_position[0] + spill_bbox_extent[0] / 2\ny_min = spill_position[1] - spill_bbox_extent[1] / 2\ny_max = spill_position[1] + spill_bbox_extent[1] / 2\n\n# Define the wiping orientation (downward-facing)\nwipe_orientation = np.array([0.0, 0.0, 1.0, 0.0])\n\n# Define a small step size for wiping motion\nstep_size = 0.02  # 2 cm\n\n# Move to the starting position (center of the spill)\nstart_position = np.array([x_min, y_min, 0.0])\ngoto_pose(start_position, wipe_orientation)\n\n# Wipe in a grid pattern across the spill\nfor x in np.arange(x_min, x_max, step_size):\n    for y in np.arange(y_min, y_max, step_size):\n        position = np.array([x, y, 0.0])\n        goto_pose(position, wipe_orientation)",
+  "keys": {
+   "every": 25,
+   "cam": "table"
+  }
+ },
+ {
+  "config": "env_configs/spill_wipe/franka_robosuite_spill_wipe_privileged.yaml",
+  "trial": 6,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ],
+   "top": [
+    [
+     0.32,
+     0.0,
+     1.85
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    42
+   ]
+  },
+  "vision": false,
+  "pid": "66b818dc7474",
+  "model": "qwen3-32b",
+  "tier": "S1",
+  "tags": [
+   "missing_coverage"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   6
+  ],
+  "name": "wipe_coverage__fix",
+  "code": "import numpy as np\n\n# Get the pose and bounding box extent of the 'brown spill'\nspill_position, _, spill_bbox_extent = get_object_pose(\"brown spill\", return_bbox_extent=True)\n\n# Extract min and max x and y bounds for wiping\nx_min = spill_position[0] - spill_bbox_extent[0] / 2\nx_max = spill_position[0] + spill_bbox_extent[0] / 2\ny_min = spill_position[1] - spill_bbox_extent[1] / 2\ny_max = spill_position[1] + spill_bbox_extent[1] / 2\n\n# Define the wiping orientation (downward-facing)\nwipe_orientation = np.array([0.0, 0.0, 1.0, 0.0])\n\n# Define a small step size for wiping motion\nstep_size = 0.02  # 2 cm\n\n# Move to the starting position (center of the spill)\nstart_position = np.array([x_min, y_min, 0.0])\ngoto_pose(start_position, wipe_orientation)\n\n# Wipe in a grid pattern across the spill\nfor x in np.arange(x_min, x_max + step_size, step_size):\n    for y in np.arange(y_min, y_max + step_size, step_size):\n        position = np.array([x, y, 0.0])\n        goto_pose(position, wipe_orientation)",
+  "keys": {
+   "every": 25,
+   "cam": "table"
+  }
+ },
+ {
+  "config": "env_configs/cube_stack/franka_robosuite_cube_stack_privileged.yaml",
+  "trial": 10,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false,
+  "pid": "e7356f7f0021",
+  "model": "qwen3-8b",
+  "tier": "S1",
+  "tags": [
+   "post_release_retreat"
+  ],
+  "families": [
+   "TRAJECTORY"
+  ],
+  "failed_trials": [
+   10,
+   11,
+   13,
+   25,
+   28
+  ],
+  "name": "stack_retreat__orig",
+  "code": "import numpy as np\n\n# Get initial poses for red and green cubes\nred_pos, red_quat, red_extent = get_object_pose(\"red cube\", return_bbox_extent=True)\ngreen_pos, green_quat, green_extent = get_object_pose(\"green cube\", return_bbox_extent=True)\n\n# Sample grasp pose for red cube\nred_grasp_pos, red_grasp_quat = sample_grasp_pose(\"red cube\")\n\n# Approach and grasp red cube\ngoto_pose(red_grasp_pos, red_grasp_quat, z_approach=0.1)\nclose_gripper()\n\n# Lift red cube to safe height\nlift_height = 0.2\nlift_pos = red_grasp_pos.copy()\nlift_pos[2] += lift_height\ngoto_pose(lift_pos, red_grasp_quat, z_approach=0.0)\n\n# Calculate placement position for red cube on top of green cube\nplace_z = green_pos[2] + green_extent[2]/2 + red_extent[2]/2\nplace_pos = green_pos.copy()\nplace_pos[2] = place_z\n\n# Approach and place red cube\ngoto_pose(place_pos, red_grasp_quat, z_approach=0.1)\nopen_gripper()\n\n# Move back to lift position to avoid collision\ngoto_pose(lift_pos, red_grasp_quat, z_approach=0.0)",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_stack/franka_robosuite_cube_stack_privileged.yaml",
+  "trial": 10,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false,
+  "pid": "e7356f7f0021",
+  "model": "qwen3-8b",
+  "tier": "S1",
+  "tags": [
+   "post_release_retreat"
+  ],
+  "families": [
+   "TRAJECTORY"
+  ],
+  "failed_trials": [
+   10,
+   11,
+   13,
+   25,
+   28
+  ],
+  "name": "stack_retreat__fix",
+  "code": "import numpy as np\n\n# Get initial poses for red and green cubes\nred_pos, red_quat, red_extent = get_object_pose(\"red cube\", return_bbox_extent=True)\ngreen_pos, green_quat, green_extent = get_object_pose(\"green cube\", return_bbox_extent=True)\n\n# Sample grasp pose for red cube\nred_grasp_pos, red_grasp_quat = sample_grasp_pose(\"red cube\")\n\n# Approach and grasp red cube\ngoto_pose(red_grasp_pos, red_grasp_quat, z_approach=0.1)\nclose_gripper()\n\n# Lift red cube to safe height\nlift_height = 0.2\nlift_pos = red_grasp_pos.copy()\nlift_pos[2] += lift_height\ngoto_pose(lift_pos, red_grasp_quat, z_approach=0.0)\n\n# Calculate placement position for red cube on top of green cube\nplace_z = green_pos[2] + green_extent[2]/2 + red_extent[2]/2\nplace_pos = green_pos.copy()\nplace_pos[2] = place_z\n\n# Approach and place red cube\ngoto_pose(place_pos, red_grasp_quat, z_approach=0.1)\nopen_gripper()\n",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_stack/franka_robosuite_cube_stack_privileged.yaml",
+  "trial": 3,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false,
+  "pid": "81ee85d0f933",
+  "model": "qwen3-4b",
+  "tier": "S1",
+  "tags": [
+   "approach_param"
+  ],
+  "families": [
+   "TRAJECTORY"
+  ],
+  "failed_trials": [
+   3
+  ],
+  "name": "stack_approach__orig",
+  "code": "import numpy as np\n\n# Get poses and extents of the objects\nred_pose, red_quat, red_bbox = get_object_pose(\"red cube\", return_bbox_extent=True)\ngreen_pose, green_quat, green_bbox = get_object_pose(\"green cube\", return_bbox_extent=True)\n\n# Extract positions and extents\nred_pos = red_pose\ngreen_pos = green_pose\nred_extent = red_bbox\ngreen_extent = green_bbox\n\n# Use the grasp quaternion from sample_grasp_pose for orientation\ngrasp_quat = sample_grasp_pose(\"red cube\")[1]\n\n# Calculate placement position for the red cube on top of the green cube\ngreen_center_z = green_pos[2]\nplace_z = green_center_z + green_extent[2]/2 + red_extent[2]/2\nplace_pos = np.array([green_pos[0], green_pos[1], place_z])\n\n# Approach and grasp the red cube\ngoto_pose(red_pos, grasp_quat, z_approach=0.1)\nclose_gripper()\n\n# Lift the cube to a safe height\nlift_height = red_pos[2] + 0.2\ngoto_pose(red_pos, grasp_quat, z_approach=lift_height - red_pos[2])\n\n# Move laterally to the placement position\ngoto_pose(place_pos, grasp_quat, z_approach=0.1)\n\n# Place the cube on top of the green cube\nopen_gripper()",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_stack/franka_robosuite_cube_stack_privileged.yaml",
+  "trial": 3,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false,
+  "pid": "81ee85d0f933",
+  "model": "qwen3-4b",
+  "tier": "S1",
+  "tags": [
+   "approach_param"
+  ],
+  "families": [
+   "TRAJECTORY"
+  ],
+  "failed_trials": [
+   3
+  ],
+  "name": "stack_approach__fix",
+  "code": "import numpy as np\n\n# Get poses and extents of the objects\nred_pose, red_quat, red_bbox = get_object_pose(\"red cube\", return_bbox_extent=True)\ngreen_pose, green_quat, green_bbox = get_object_pose(\"green cube\", return_bbox_extent=True)\n\n# Extract positions and extents\nred_pos = red_pose\ngreen_pos = green_pose\nred_extent = red_bbox\ngreen_extent = green_bbox\n\n# Use the grasp quaternion from sample_grasp_pose for orientation\ngrasp_quat = sample_grasp_pose(\"red cube\")[1]\n\n# Calculate placement position for the red cube on top of the green cube\ngreen_center_z = green_pos[2]\nplace_z = green_center_z + green_extent[2]/2 + red_extent[2]/2\nplace_pos = np.array([green_pos[0], green_pos[1], place_z])\n\n# Approach and grasp the red cube\ngoto_pose(red_pos, grasp_quat, z_approach=0.1)\nclose_gripper()\n\n# Lift the cube to a safe height\nlift_height = red_pos[2] + 0.2\ngoto_pose(np.array([red_pos[0], red_pos[1], lift_height]), grasp_quat)\n\n# Move laterally to the placement position\ngoto_pose(place_pos, grasp_quat, z_approach=0.1)\n\n# Place the cube on top of the green cube\nopen_gripper()",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_privileged.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false,
+  "pid": "d664c03db81d",
+  "model": "qwen25-coder-3b",
+  "tier": "S1",
+  "tags": [
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   14,
+   15,
+   16,
+   19,
+   20,
+   21,
+   23,
+   25,
+   28,
+   30
+  ],
+  "name": "lift_object_name__orig",
+  "code": "import numpy as np\n\n# Sample the grasp pose for the red cube\nred_cube_grasp_pose = sample_grasp_pose(\"red_cube\")\n\n# Get the pose of the red cube\nred_cube_pose = get_object_pose(\"red_cube\")\n\n# Open the gripper\nopen_gripper()\n\n# Go to the grasp pose with an approach of 0.1 meters\ngoto_pose(red_cube_grasp_pose[0], red_cube_grasp_pose[1], z_approach=0.1)\n\n# Close the gripper\nclose_gripper()\n\n# Go to the original pose of the red cube\ngoto_pose(red_cube_pose[0], red_cube_pose[1])",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_privileged.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": false,
+  "pid": "d664c03db81d",
+  "model": "qwen25-coder-3b",
+  "tier": "S1",
+  "tags": [
+   "object_name",
+   "wrong_target"
+  ],
+  "families": [
+   "INTERFACE",
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10,
+   12,
+   14,
+   15,
+   16,
+   19,
+   20,
+   21,
+   23,
+   25,
+   28,
+   30
+  ],
+  "name": "lift_object_name__fix",
+  "code": "import numpy as np\n\n# Sample the grasp pose for the red cube\nred_cube_grasp_pose = sample_grasp_pose(\"red cube\")\n\n# Get the pose of the red cube\nred_cube_pose = get_object_pose(\"red cube\")\n\n# Open the gripper\nopen_gripper()\n\n# Go to the grasp pose with an approach of 0.1 meters\ngoto_pose(red_cube_grasp_pose[0], red_cube_grasp_pose[1], z_approach=0.1)\n\n# Close the gripper\nclose_gripper()\n\n# Go to the original pose of the red cube\ngoto_pose(red_cube_grasp_pose[0] + np.array([0, 0, 0.2]), red_cube_grasp_pose[1])",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": true,
+  "pid": "fafa1ac500c5",
+  "model": "qwen35-2b",
+  "tier": "S4",
+  "tags": [
+   "missing_action",
+   "never_invoked"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "lift_never_invoked__orig",
+  "code": "import numpy as np\nfrom typing import Any, Dict, List, Tuple, Union\n\ndef pick_up_red_cube():\n    \"\"\"\n    Plan and execute a grasp to pick up the red cube.\n    \n    This function performs the following steps:\n    1. Get the current observation to identify the red cube.\n    2. Use Molmo to point to the red cube in the image.\n    3. Run SAM3 segmentation to segment the red cube.\n    4. Plan a grasp candidate for the segmented red cube.\n    5. Get the oriented bounding box of the 3D points to determine the grasp pose.\n    6. Solve inverse kinematics to move the robot to the grasp pose.\n    7. Open the gripper.\n    \n    Returns:\n        None\n    \"\"\"\n    # Step 1: Get the observation\n    observation = get_observation()\n    \n    # Step 2: Point to the red cube in the image\n    # We assume the red cube is the most prominent object in the image\n    # The prompt will be \"red cube\"\n    image = observation[\"robot0_robotview\"][\"images\"][\"rgb\"]\n    point_coords = point_prompt_molmo(image, \"red cube\")\n    \n    # Step 3: Segment the red cube\n    # We use the point prompt to guide the segmentation\n    rgb = observation[\"robot0_robotview\"][\"images\"][\"rgb\"]\n    segmentation = segment_sam3_text_prompt(rgb, \"red cube\")\n    \n    # Step 4: Plan a grasp for the red cube\n    # We need to extract the depth and intrinsics from the observation\n    depth = observation[\"robot0_robotview\"][\"images\"][\"depth\"]\n    intrinsics = observation[\"robot0_robotview\"][\"intrinsics\"]\n    \n    # We need to extract the segmentation map. \n    # Since segmentation is a list of dicts, we need to find the one corresponding to the red cube.\n    # We assume the segmentation list contains the red cube as the first element or we need to filter by color.\n    # For simplicity, we assume the first element in the list is the red cube or we need to identify it.\n    # In a real scenario, we would need to identify the red cube by color.\n    # Here, we assume the segmentation list contains the red cube.\n    segmentation = segmentation[0] if len(segmentation) > 0 else segmentation\n    \n    # Step 5: Get the oriented bounding box of the 3D points\n    # We need to extract the 3D points from the segmentation.\n    # The segmentation map is a 2D array where True means the pixel belongs to the instance.\n    # We need to convert this to 3D points.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": true,
+  "pid": "fafa1ac500c5",
+  "model": "qwen35-2b",
+  "tier": "S4",
+  "tags": [
+   "missing_action",
+   "never_invoked"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "lift_never_invoked__fix",
+  "code": "from scipy.spatial.transform import Rotation\nimport numpy as np\nfrom typing import Any, Dict, List, Tuple, Union\n\ndef pick_up_red_cube():\n    \"\"\"\n    Plan and execute a grasp to pick up the red cube.\n    \n    This function performs the following steps:\n    1. Get the current observation to identify the red cube.\n    2. Use Molmo to point to the red cube in the image.\n    3. Run SAM3 segmentation to segment the red cube.\n    4. Plan a grasp candidate for the segmented red cube.\n    5. Get the oriented bounding box of the 3D points to determine the grasp pose.\n    6. Solve inverse kinematics to move the robot to the grasp pose.\n    7. Open the gripper.\n    \n    Returns:\n        None\n    \"\"\"\n    # Step 1: Get the observation\n    observation = get_observation()\n    \n    # Step 2: Point to the red cube in the image\n    # We assume the red cube is the most prominent object in the image\n    # The prompt will be \"red cube\"\n    image = observation[\"robot0_robotview\"][\"images\"][\"rgb\"]\n    point_coords = point_prompt_molmo(image, \"red cube\")\n    \n    # Step 3: Segment the red cube\n    # We use the point prompt to guide the segmentation\n    rgb = observation[\"robot0_robotview\"][\"images\"][\"rgb\"]\n    segmentation = segment_sam3_text_prompt(rgb, \"red cube\")\n    \n    # Step 4: Plan a grasp for the red cube\n    # We need to extract the depth and intrinsics from the observation\n    depth = observation[\"robot0_robotview\"][\"images\"][\"depth\"]\n    intrinsics = observation[\"robot0_robotview\"][\"intrinsics\"]\n    \n    # We need to extract the segmentation map. \n    # Since segmentation is a list of dicts, we need to find the one corresponding to the red cube.\n    # We assume the segmentation list contains the red cube as the first element or we need to filter by color.\n    # For simplicity, we assume the first element in the list is the red cube or we need to identify it.\n    # In a real scenario, we would need to identify the red cube by color.\n    # Here, we assume the segmentation list contains the red cube.\n    segmentation = segmentation[0] if len(segmentation) > 0 else segmentation\n    \n    # Step 5: Get the oriented bounding box of the 3D points\n    # We need to extract the 3D points from the segmentation.\n    # The segmentation map is a 2D array where True means the pixel belongs to the instance.\n    # We need to convert this to 3D points.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation.\n    # For this example, we assume the segmentation map is already converted to 3D points.\n    # We need to extract the 3D points from the segmentation.\n    # This is a simplified version. In a real scenario, we would need to extract the 3D points from the segmentation\n    grasp_poses, grasp_scores = plan_grasp(depth, intrinsics, segmentation[\"mask\"])\n    T = observation[\"robot0_robotview\"][\"pose_mat\"] @ grasp_poses[grasp_scores.argmax()]\n    pos = T[:3, 3]\n    quat = np.roll(Rotation.from_matrix(T[:3, :3]).as_quat(), 1)  # xyzw -> wxyz\n    move_to_joints(solve_ik(pos, quat))\n    close_gripper()\n    move_to_joints(solve_ik(pos + np.array([0.0, 0.0, 0.1]), quat))\n\npick_up_red_cube()\n",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": true,
+  "pid": "003de971e81e",
+  "model": "qwen3-14b",
+  "tier": "S4",
+  "tags": [
+   "gripper_order",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "lift_gripper_order__orig",
+  "code": "import numpy as np\n\n# Get the current observation\nobservation = get_observation()\n\n# Extract the RGB image and depth image\nrgb_image = observation[\"robot0_robotview\"][\"images\"][\"rgb\"]\ndepth_image = observation[\"robot0_robotview\"][\"images\"][\"depth\"]\nintrinsics = observation[\"robot0_robotview\"][\"intrinsics\"]\n\n# Use Molmo to get the coordinates of the red cube\ntext_prompt = \"red cube\"\npoint_coords = point_prompt_molmo(rgb_image, text_prompt)\n\n# If the point coordinates are valid, proceed\nif point_coords[text_prompt] != (None, None):\n    x, y = point_coords[text_prompt]\n\n    # Use SAM3 with the point prompt to get the segmentation mask\n    segmentation_masks = segment_sam3_point_prompt(rgb_image, (x, y))\n\n    # Assume the first mask is the one for the red cube\n    if segmentation_masks:\n        segmentation_mask = segmentation_masks[0][\"mask\"]\n\n        # Plan grasp candidates\n        grasp_poses, grasp_scores = plan_grasp(depth_image, intrinsics, segmentation_mask)\n\n        # Assume the best grasp is the one with the highest score\n        best_grasp_index = np.argmax(grasp_scores)\n        best_grasp_pose = grasp_poses[best_grasp_index]\n\n        # Convert the grasp pose from camera frame to world frame\n        # (Assuming the camera extrinsic matrix is known and provided)\n        camera_extrinsic = observation[\"robot0_robotview\"][\"pose_mat\"]\n        world_grasp_pose = camera_extrinsic @ best_grasp_pose\n\n        # Extract position and orientation from the world grasp pose\n        position = world_grasp_pose[:3, 3]\n        orientation = world_grasp_pose[:3, :3].flatten()\n\n        # Solve inverse kinematics to get the joint angles\n        joints = solve_ik(position, orientation)\n\n        # Move the robot to the calculated joint angles\n        move_to_joints(joints)\n\n        # Close the gripper to pick up the cube\n        close_gripper()\n\n        # Lift the cube by moving the robot to a higher position\n        # (This is a simplified example; in practice, you may need to adjust the position)\n        lifted_position = position + np.array([0, 0, 0.1])\n        lifted_orientation = orientation\n        lifted_joints = solve_ik(lifted_position, lifted_orientation)\n        move_to_joints(lifted_joints)\n\n        # Open the gripper to release the cube\n        open_gripper()",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": true,
+  "pid": "003de971e81e",
+  "model": "qwen3-14b",
+  "tier": "S4",
+  "tags": [
+   "gripper_order",
+   "wrong_formula"
+  ],
+  "families": [
+   "SEMANTIC",
+   "STRUCTURE"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "lift_gripper_order__fix",
+  "code": "import numpy as np\nfrom scipy.spatial.transform import Rotation\n\n# Get the current observation\nobservation = get_observation()\n\n# Extract the RGB image and depth image\nrgb_image = observation[\"robot0_robotview\"][\"images\"][\"rgb\"]\ndepth_image = observation[\"robot0_robotview\"][\"images\"][\"depth\"]\nintrinsics = observation[\"robot0_robotview\"][\"intrinsics\"]\n\n# Use Molmo to get the coordinates of the red cube\ntext_prompt = \"red cube\"\npoint_coords = point_prompt_molmo(rgb_image, text_prompt)\n\n# If the point coordinates are valid, proceed\nif point_coords[text_prompt] != (None, None):\n    x, y = point_coords[text_prompt]\n\n    # Use SAM3 with the point prompt to get the segmentation mask\n    segmentation_masks = segment_sam3_point_prompt(rgb_image, (x, y))\n\n    # Assume the first mask is the one for the red cube\n    if segmentation_masks:\n        segmentation_mask = segmentation_masks[0][\"mask\"]\n\n        # Plan grasp candidates\n        grasp_poses, grasp_scores = plan_grasp(depth_image, intrinsics, segmentation_mask)\n\n        # Assume the best grasp is the one with the highest score\n        best_grasp_index = np.argmax(grasp_scores)\n        best_grasp_pose = grasp_poses[best_grasp_index]\n\n        # Convert the grasp pose from camera frame to world frame\n        # (Assuming the camera extrinsic matrix is known and provided)\n        camera_extrinsic = observation[\"robot0_robotview\"][\"pose_mat\"]\n        world_grasp_pose = camera_extrinsic @ best_grasp_pose\n\n        # Extract position and orientation from the world grasp pose\n        position = world_grasp_pose[:3, 3]\n        orientation = np.roll(Rotation.from_matrix(world_grasp_pose[:3, :3]).as_quat(), 1)  # xyzw -> wxyz\n\n        # Solve inverse kinematics to get the joint angles\n        joints = solve_ik(position, orientation)\n\n        open_gripper()\n        # Move the robot to the calculated joint angles\n        move_to_joints(joints)\n\n        # Close the gripper to pick up the cube\n        close_gripper()\n\n        # Lift the cube by moving the robot to a higher position\n        # (This is a simplified example; in practice, you may need to adjust the position)\n        lifted_position = position + np.array([0, 0, 0.1])\n        lifted_orientation = orientation\n        lifted_joints = solve_ik(lifted_position, lifted_orientation)\n        move_to_joints(lifted_joints)\n",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": true,
+  "pid": "3e958e6b91ee",
+  "model": "qwen25-coder-7b",
+  "tier": "S4",
+  "tags": [
+   "frame_convention",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "lift_camera_frame__orig",
+  "code": "# Get the current observation\nobservation = get_observation()\n\n# Get the RGB image and camera intrinsic matrix\nrgb_image = observation[\"robot0_robotview\"][\"images\"][\"rgb\"]\nintrinsics = observation[\"robot0_robotview\"][\"intrinsics\"]\n\n# Use SAM3 to segment the red cube\nred_cube_masks = segment_sam3_text_prompt(rgb_image, \"red cube\")\n\n# Assuming the red cube is the first mask in the list\nred_cube_mask = red_cube_masks[0][\"mask\"]\n\n# Plan grasp candidates for the red cube\ndepth_image = observation[\"robot0_robotview\"][\"images\"][\"depth\"]\ngrasp_poses, grasp_scores = plan_grasp(depth_image, intrinsics, red_cube_mask)\n\n# Select the highest scoring grasp\nbest_grasp_pose = grasp_poses[np.argmax(grasp_scores)]\n\n# Solve inverse kinematics for the best grasp pose\ntarget_position = best_grasp_pose[:3, 3]\ntarget_orientation = best_grasp_pose[:3, :3].flatten()\ntarget_quaternion = np.array([1, 0, 0, 0])  # Assuming the cube is aligned with the camera frame\n\njoints = solve_ik(target_position, target_quaternion)\n\n# Move the robot to the target joint configuration\nmove_to_joints(joints)\n\n# Close the gripper to pick up the cube\nclose_gripper()\n\n# Lift the cube by moving the robot up\nlift_position = target_position + np.array([0, 0, 0.1])  # Adjust the lift height as needed\nmove_to_joints(solve_ik(lift_position, target_quaternion))",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": true,
+  "pid": "3e958e6b91ee",
+  "model": "qwen25-coder-7b",
+  "tier": "S4",
+  "tags": [
+   "frame_convention",
+   "wrong_target"
+  ],
+  "families": [
+   "FRAME",
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "lift_camera_frame__fix",
+  "code": "from scipy.spatial.transform import Rotation\n# Get the current observation\nobservation = get_observation()\n\n# Get the RGB image and camera intrinsic matrix\nrgb_image = observation[\"robot0_robotview\"][\"images\"][\"rgb\"]\nintrinsics = observation[\"robot0_robotview\"][\"intrinsics\"]\n\n# Use SAM3 to segment the red cube\nred_cube_masks = segment_sam3_text_prompt(rgb_image, \"red cube\")\n\n# Assuming the red cube is the first mask in the list\nred_cube_mask = red_cube_masks[0][\"mask\"]\n\n# Plan grasp candidates for the red cube\ndepth_image = observation[\"robot0_robotview\"][\"images\"][\"depth\"]\ngrasp_poses, grasp_scores = plan_grasp(depth_image, intrinsics, red_cube_mask)\n\n# Select the highest scoring grasp\nbest_grasp_pose = observation[\"robot0_robotview\"][\"pose_mat\"] @ grasp_poses[np.argmax(grasp_scores)]\n\n# Solve inverse kinematics for the best grasp pose\ntarget_position = best_grasp_pose[:3, 3]\ntarget_orientation = best_grasp_pose[:3, :3].flatten()\ntarget_quaternion = np.roll(Rotation.from_matrix(best_grasp_pose[:3, :3]).as_quat(), 1)  # xyzw -> wxyz\n\njoints = solve_ik(target_position, target_quaternion)\n\n# Move the robot to the target joint configuration\nmove_to_joints(joints)\n\n# Close the gripper to pick up the cube\nclose_gripper()\n\n# Lift the cube by moving the robot up\nlift_position = target_position + np.array([0, 0, 0.1])  # Adjust the lift height as needed\nmove_to_joints(solve_ik(lift_position, target_quaternion))",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": true,
+  "pid": "e9789142dc06",
+  "model": "qwen3vl-32b",
+  "tier": "S4",
+  "tags": [
+   "approach_param",
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME",
+   "TRAJECTORY"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12,
+   14,
+   16,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "name": "lift_xyzw__orig",
+  "code": "# Step 1: Get the current observation\nobs = get_observation()\nrgb = obs[\"robot0_robotview\"][\"images\"][\"rgb\"]\ndepth = obs[\"robot0_robotview\"][\"images\"][\"depth\"]\nintrinsics = obs[\"robot0_robotview\"][\"intrinsics\"]\n\n# Step 2: Use Molmo to point to the red cube\npoint_result = point_prompt_molmo(rgb, \"the red cube\")\nif \"the red cube\" not in point_result or point_result[\"the red cube\"] == (None, None):\n    raise ValueError(\"Failed to detect the red cube with Molmo\")\n\npoint_x, point_y = point_result[\"the red cube\"]\n\n# Step 3: Use SAM3 with point prompt to segment the red cube\nsegmentation_results = segment_sam3_point_prompt(rgb, (point_x, point_y))\nif not segmentation_results:\n    raise ValueError(\"No segmentation result found for the red cube\")\n\n# Step 4: Extract the mask for the red cube\nmask = segmentation_results[0][\"mask\"]\n\n# Step 5: Plan grasp candidates for the red cube\n# Convert mask to segmentation map (instance ID map)\nsegmentation_map = np.zeros_like(mask, dtype=np.int32)\nsegmentation_map[mask] = 1  # Assign instance ID 1 to the red cube\n\ngrasp_poses, grasp_scores = plan_grasp(depth, intrinsics, segmentation_map)\n\n# Step 6: Select the best grasp pose (highest score)\nif len(grasp_poses) == 0:\n    raise ValueError(\"No grasp candidates found\")\n\nbest_grasp_idx = np.argmax(grasp_scores)\nbest_grasp_pose = grasp_poses[best_grasp_idx]\n\n# Step 7: Convert grasp pose from camera frame to world frame\n# The camera extrinsic matrix is given in the observation\ncamera_pose = obs[\"robot0_robotview\"][\"pose_mat\"]  # 4x4 camera to world\n\n# Transform grasp pose from camera frame to world frame\n# The grasp pose is in camera frame, so we need to transform it to world frame\n# world_pose = camera_pose @ grasp_pose\nworld_pose = camera_pose @ best_grasp_pose\n\n# Extract position and orientation from world_pose\nposition = world_pose[:3, 3]  # (x, y, z) in world frame\norientation = world_pose[:3, :3]  # 3x3 rotation matrix\n\n# Convert rotation matrix to quaternion (w, x, y, z)\nfrom scipy.spatial.transform import Rotation\nr = Rotation.from_matrix(orientation)\nquaternion_wxyz = r.as_quat()  # [w, x, y, z]\n\n# Step 8: Solve IK for the robot to reach the grasp pose\njoints = solve_ik(position, quaternion_wxyz)\n\n# Step 9: Move robot to the grasp pose\nmove_to_joints(joints)\n\n# Step 10: Close gripper to pick up the cube\nclose_gripper()\n\n# Step 11: Lift the cube (move up by 0.2 meters in z direction)\nlift_position = position + np.array([0, 0, 0.2])\n\n# Solve IK for the lifted position (keep same orientation)\nlift_joints = solve_ik(lift_position, quaternion_wxyz)\n\n# Move robot to lifted position\nmove_to_joints(lift_joints)",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/cube_lifting/franka_robosuite_cube_lifting_reduced_api_exampleless.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "close": [
+    [
+     0.4,
+     -0.3,
+     0.26
+    ],
+    "cube",
+    30,
+    [
+     0.0,
+     0.0,
+     0.05
+    ]
+   ]
+  },
+  "vision": true,
+  "pid": "e9789142dc06",
+  "model": "qwen3vl-32b",
+  "tier": "S4",
+  "tags": [
+   "approach_param",
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME",
+   "TRAJECTORY"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   5,
+   7,
+   8,
+   9,
+   10,
+   12,
+   14,
+   16,
+   17,
+   18,
+   19,
+   21,
+   22,
+   23,
+   25,
+   26,
+   27,
+   28,
+   29
+  ],
+  "name": "lift_xyzw__fix",
+  "code": "# Step 1: Get the current observation\nobs = get_observation()\nrgb = obs[\"robot0_robotview\"][\"images\"][\"rgb\"]\ndepth = obs[\"robot0_robotview\"][\"images\"][\"depth\"]\nintrinsics = obs[\"robot0_robotview\"][\"intrinsics\"]\n\n# Step 2: Use Molmo to point to the red cube\npoint_result = point_prompt_molmo(rgb, \"the red cube\")\nif \"the red cube\" not in point_result or point_result[\"the red cube\"] == (None, None):\n    raise ValueError(\"Failed to detect the red cube with Molmo\")\n\npoint_x, point_y = point_result[\"the red cube\"]\n\n# Step 3: Use SAM3 with point prompt to segment the red cube\nsegmentation_results = segment_sam3_point_prompt(rgb, (point_x, point_y))\nif not segmentation_results:\n    raise ValueError(\"No segmentation result found for the red cube\")\n\n# Step 4: Extract the mask for the red cube\nmask = segmentation_results[0][\"mask\"]\n\n# Step 5: Plan grasp candidates for the red cube\n# Convert mask to segmentation map (instance ID map)\nsegmentation_map = np.zeros_like(mask, dtype=np.int32)\nsegmentation_map[mask] = 1  # Assign instance ID 1 to the red cube\n\ngrasp_poses, grasp_scores = plan_grasp(depth, intrinsics, segmentation_map)\n\n# Step 6: Select the best grasp pose (highest score)\nif len(grasp_poses) == 0:\n    raise ValueError(\"No grasp candidates found\")\n\nbest_grasp_idx = np.argmax(grasp_scores)\nbest_grasp_pose = grasp_poses[best_grasp_idx]\n\n# Step 7: Convert grasp pose from camera frame to world frame\n# The camera extrinsic matrix is given in the observation\ncamera_pose = obs[\"robot0_robotview\"][\"pose_mat\"]  # 4x4 camera to world\n\n# Transform grasp pose from camera frame to world frame\n# The grasp pose is in camera frame, so we need to transform it to world frame\n# world_pose = camera_pose @ grasp_pose\nworld_pose = camera_pose @ best_grasp_pose\n\n# Extract position and orientation from world_pose\nposition = world_pose[:3, 3]  # (x, y, z) in world frame\norientation = world_pose[:3, :3]  # 3x3 rotation matrix\n\n# Convert rotation matrix to quaternion (w, x, y, z)\nfrom scipy.spatial.transform import Rotation\nr = Rotation.from_matrix(orientation)\nquaternion_wxyz = np.roll(r.as_quat(), 1)  # xyzw -> wxyz\n\n# Step 8: Solve IK for the robot to reach the grasp pose\nmove_to_joints(solve_ik(position + np.array([0.0, 0.0, 0.1]), quaternion_wxyz))  # approach from above\njoints = solve_ik(position, quaternion_wxyz)\n\n# Step 9: Move robot to the grasp pose\nmove_to_joints(joints)\n\n# Step 10: Close gripper to pick up the cube\nclose_gripper()\n\n# Step 11: Lift the cube (move up by 0.2 meters in z direction)\nlift_position = position + np.array([0, 0, 0.2])\n\n# Solve IK for the lifted position (keep same orientation)\nlift_joints = solve_ik(lift_position, quaternion_wxyz)\n\n# Move robot to lifted position\nmove_to_joints(lift_joints)",
+  "keys": {
+   "every": 25,
+   "cam": "close"
+  }
+ },
+ {
+  "config": "env_configs/nut_assembly/franka_robosuite_nut_assembly_privileged.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ]
+  },
+  "vision": false,
+  "pid": "8342c9b02e4a",
+  "model": "qwen3-14b",
+  "tier": "S1",
+  "tags": [
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "nut_wrong_target__orig",
+  "code": "# Get the pose of the brown square nut's center\nnut_center_position, nut_center_quaternion = get_object_pose('white hollow center of the brown square nut')\n\n# Sample a grasp pose for the extruded handle of the brown square nut\ngrasp_position, grasp_quaternion = sample_grasp_pose('extruded handle of the brown square nut')\n\n# Move to the grasp pose with a z approach\ngoto_pose(grasp_position, grasp_quaternion, z_approach=0.1)\n\n# Close the gripper to grasp the nut\nclose_gripper()\n\n# Move to the nut's center pose\ngoto_pose(nut_center_position, nut_center_quaternion)\n\n# Open the gripper to release the nut\nopen_gripper()\n\n# Move back to the home position\ngoto_home_joint_position()",
+  "keys": {
+   "every": 25,
+   "cam": "table"
+  }
+ },
+ {
+  "config": "env_configs/nut_assembly/franka_robosuite_nut_assembly_privileged.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ]
+  },
+  "vision": false,
+  "pid": "8342c9b02e4a",
+  "model": "qwen3-14b",
+  "tier": "S1",
+  "tags": [
+   "wrong_target"
+  ],
+  "families": [
+   "SEMANTIC"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "nut_wrong_target__fix",
+  "code": "from scipy.spatial.transform import Rotation as R\n# Get the pose of the brown square nut's center\nnut_center_position, nut_center_quaternion = get_object_pose('white hollow center of the brown square nut')\n\n# Sample a grasp pose for the extruded handle of the brown square nut\ngrasp_position, grasp_quaternion = sample_grasp_pose('extruded handle of the brown square nut')\n\n# Move to the grasp pose with a z approach\ngoto_pose(grasp_position, grasp_quaternion, z_approach=0.1)\n\n# Close the gripper to grasp the nut\nclose_gripper()\ngoto_home_joint_position()\n\n# Move the nut's center onto the peg\npeg_position, peg_quaternion = get_object_pose('brown square block')\noffset = R.from_quat(peg_quaternion[[1, 2, 3, 0]]).apply(R.from_quat(grasp_quaternion[[1, 2, 3, 0]]).inv().apply(grasp_position - nut_center_position))\ngoto_pose(peg_position + offset, peg_quaternion, z_approach=0.05)\n\n# Open the gripper to release the nut\nopen_gripper()\n\n# Move back to the home position\ngoto_home_joint_position()",
+  "keys": {
+   "every": 25,
+   "cam": "table"
+  }
+ },
+ {
+  "config": "env_configs/nut_assembly/franka_robosuite_nut_assembly_privileged.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ]
+  },
+  "vision": false,
+  "pid": "3bd536fcbb88",
+  "model": "qwen35-27b",
+  "tier": "S1",
+  "tags": [
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "nut_frame__orig",
+  "code": "import numpy as np\nfrom scipy.spatial.transform import Rotation as R\n\n# Step 1: Get the pose of the target insertion point (brown square block)\n# We assume the block has a hole or surface where the nut should be inserted.\n# Since the exact query for the block's insertion point isn't specified, we'll use the block's center as a reference.\nblock_pos, block_quat = get_object_pose(\"brown square block\")\n\n# Step 2: Get the grasp pose for the handle of the brown square nut\nhandle_grasp_pos, handle_grasp_quat = sample_grasp_pose(\"extruded handle of the brown square nut\")\n\n# Step 3: Get the object center pose of the brown square nut (for reference)\nnut_center_pos, nut_center_quat = get_object_pose(\"white hollow center of the brown square nut\")\n\n# Step 4: Compute the rigid transform from the nut center to the handle grasp pose\n# This transform will be used to align the nut correctly when inserting it into the block.\n# We need to compute the relative transform from the nut center to the handle grasp pose.\n# Let's denote:\n#   T_nut_center: pose of the nut center in world frame\n#   T_handle_grasp: pose of the handle grasp in world frame\n# We want to find T_rel such that T_handle_grasp = T_nut_center * T_rel\n# Then, when we want to place the nut at the block, we can compute the desired handle grasp pose as:\n#   T_desired_handle_grasp = T_block * T_rel\n\n# Convert quaternions to rotation matrices\nR_nut_center = R.from_quat(nut_center_quat)\nR_handle_grasp = R.from_quat(handle_grasp_quat)\n\n# Compute the relative rotation from nut center to handle grasp\nR_rel = R_handle_grasp * R_nut_center.inv()\n\n# Compute the relative translation from nut center to handle grasp\n# T_handle_grasp = T_nut_center * T_rel\n# => T_rel = T_nut_center.inv() * T_handle_grasp\n# For translation: p_handle_grasp = R_nut_center * p_rel + p_nut_center\n# => p_rel = R_nut_center.inv() * (p_handle_grasp - p_nut_center)\np_rel = R_nut_center.inv().as_matrix() @ (handle_grasp_pos - nut_center_pos)\n\n# Step 5: Compute the desired handle grasp pose for insertion into the block\n# We assume the nut should be inserted such that its center aligns with the block's center.\n# So, T_desired_nut_center = T_block\n# Then, T_desired_handle_grasp = T_block * T_rel\nR_block = R.from_quat(block_quat)\nR_desired_handle_grasp = R_block * R_rel\np_desired_handle_grasp = R_block.as_matrix() @ p_rel + block_pos\n\n# Convert the desired handle grasp pose back to quaternion\ndesired_handle_grasp_quat = R_desired_handle_grasp.as_quat()\n# Ensure the quaternion is in wxyz format (scipy returns xyzw by default)\ndesired_handle_grasp_quat = np.roll(desired_handle_grasp_quat, 1)\n\n# Step 6: Move the robot to the handle grasp pose to pick up the nut\ngoto_pose(handle_grasp_pos, handle_grasp_quat, z_approach=0.05)\nclose_gripper()\n\n# Step 7: Move the robot to the desired handle grasp pose for insertion\ngoto_pose(p_desired_handle_grasp, desired_handle_grasp_quat, z_approach=0.05)\n\n# Step 8: Open the gripper to release the nut\nopen_gripper()\n\n# Step 9: Return the robot to home position\ngoto_home_joint_position()",
+  "keys": {
+   "every": 25,
+   "cam": "table"
+  }
+ },
+ {
+  "config": "env_configs/nut_assembly/franka_robosuite_nut_assembly_privileged.yaml",
+  "trial": 1,
+  "cams": {
+   "wide": [
+    [
+     0.88,
+     -0.5,
+     1.5
+    ],
+    [
+     -0.02,
+     0.02,
+     0.91
+    ],
+    34
+   ],
+   "table": [
+    [
+     0.62,
+     -0.34,
+     0.8
+    ],
+    [
+     0.0,
+     0.0,
+     0.82
+    ],
+    40
+   ]
+  },
+  "vision": false,
+  "pid": "3bd536fcbb88",
+  "model": "qwen35-27b",
+  "tier": "S1",
+  "tags": [
+   "frame_convention"
+  ],
+  "families": [
+   "FRAME"
+  ],
+  "failed_trials": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "name": "nut_frame__fix",
+  "code": "import numpy as np\nfrom scipy.spatial.transform import Rotation as R\n\n# Step 1: Get the pose of the target insertion point (brown square block)\n# We assume the block has a hole or surface where the nut should be inserted.\n# Since the exact query for the block's insertion point isn't specified, we'll use the block's center as a reference.\nblock_pos, block_quat = get_object_pose(\"brown square block\")\n\n# Step 2: Get the grasp pose for the handle of the brown square nut\nhandle_grasp_pos, handle_grasp_quat = sample_grasp_pose(\"extruded handle of the brown square nut\")\n\n# Step 3: Get the object center pose of the brown square nut (for reference)\nnut_center_pos, nut_center_quat = get_object_pose(\"white hollow center of the brown square nut\")\n\n# Step 4: Compute the rigid transform from the nut center to the handle grasp pose\n# This transform will be used to align the nut correctly when inserting it into the block.\n# We need to compute the relative transform from the nut center to the handle grasp pose.\n# Let's denote:\n#   T_nut_center: pose of the nut center in world frame\n#   T_handle_grasp: pose of the handle grasp in world frame\n# We want to find T_rel such that T_handle_grasp = T_nut_center * T_rel\n# Then, when we want to place the nut at the block, we can compute the desired handle grasp pose as:\n#   T_desired_handle_grasp = T_block * T_rel\n\n# Convert quaternions to rotation matrices\nR_nut_center = R.from_quat(nut_center_quat[[1, 2, 3, 0]])\nR_handle_grasp = R.from_quat(handle_grasp_quat[[1, 2, 3, 0]])\n\n# Compute the relative rotation from nut center to handle grasp\nR_rel = R_handle_grasp * R_nut_center.inv()\n\n# Compute the relative translation from nut center to handle grasp\n# T_handle_grasp = T_nut_center * T_rel\n# => T_rel = T_nut_center.inv() * T_handle_grasp\n# For translation: p_handle_grasp = R_nut_center * p_rel + p_nut_center\n# => p_rel = R_nut_center.inv() * (p_handle_grasp - p_nut_center)\np_rel = R_nut_center.inv().as_matrix() @ (handle_grasp_pos - nut_center_pos)\n\n# Step 5: Compute the desired handle grasp pose for insertion into the block\n# We assume the nut should be inserted such that its center aligns with the block's center.\n# So, T_desired_nut_center = T_block\n# Then, T_desired_handle_grasp = T_block * T_rel\nR_block = R.from_quat(block_quat[[1, 2, 3, 0]])\nR_desired_handle_grasp = R_block * R_rel\np_desired_handle_grasp = R_block.as_matrix() @ p_rel + block_pos\n\n# Convert the desired handle grasp pose back to quaternion\ndesired_handle_grasp_quat = R_desired_handle_grasp.as_quat()\n# Ensure the quaternion is in wxyz format (scipy returns xyzw by default)\ndesired_handle_grasp_quat = np.roll(desired_handle_grasp_quat, 1)\n\n# Step 6: Move the robot to the handle grasp pose to pick up the nut\ngoto_pose(handle_grasp_pos, handle_grasp_quat, z_approach=0.05)\nclose_gripper()\ngoto_home_joint_position()\n\n# Step 7: Move the robot to the desired handle grasp pose for insertion\ngoto_pose(p_desired_handle_grasp, desired_handle_grasp_quat, z_approach=0.05)\n\n# Step 8: Open the gripper to release the nut\nopen_gripper()\n\n# Step 9: Return the robot to home position\ngoto_home_joint_position()",
+  "keys": {
+   "every": 25,
+   "cam": "table"
+  }
+ }
+]

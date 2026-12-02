@@ -1,0 +1,914 @@
+[
+ {
+  "pid": "003de971e81e",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0682
+ },
+ {
+  "pid": "05b3b9f8b441",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.8333
+ },
+ {
+  "pid": "06b68fa31277",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7838
+ },
+ {
+  "pid": "0b8bbf0e65f5",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.8211
+ },
+ {
+  "pid": "0c60ac0a3d53",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.7941
+ },
+ {
+  "pid": "126b2e1a4430",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.234
+ },
+ {
+  "pid": "12e2fa52a622",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.9608
+ },
+ {
+  "pid": "1615f484e1d4",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.9388
+ },
+ {
+  "pid": "1aaf84e17e73",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7419
+ },
+ {
+  "pid": "1affa03d175d",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.0488
+ },
+ {
+  "pid": "1b1194586306",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.8438
+ },
+ {
+  "pid": "1d66ee3f44bd",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.1724
+ },
+ {
+  "pid": "1ed3022e60f1",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0411
+ },
+ {
+  "pid": "26e50e0c9e58",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.0545
+ },
+ {
+  "pid": "28992adf699f",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.8276
+ },
+ {
+  "pid": "298739c89a01",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0438
+ },
+ {
+  "pid": "2d86062c6393",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.2906
+ },
+ {
+  "pid": "2fe557f71884",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.7582
+ },
+ {
+  "pid": "3051de8b17ec",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.9367
+ },
+ {
+  "pid": "329213a9ebde",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.7391
+ },
+ {
+  "pid": "33f3600bd8db",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.1163
+ },
+ {
+  "pid": "39098985d87a",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.7634
+ },
+ {
+  "pid": "3bc7d7a9acff",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7398
+ },
+ {
+  "pid": "3bf9b1ee4d1c",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0282
+ },
+ {
+  "pid": "3e958e6b91ee",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0943
+ },
+ {
+  "pid": "4049723417fb",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.125
+ },
+ {
+  "pid": "416dfce48dd5",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.3234
+ },
+ {
+  "pid": "423138dfac40",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.7609
+ },
+ {
+  "pid": "4793076ef262",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.125
+ },
+ {
+  "pid": "47bad0114641",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.1683
+ },
+ {
+  "pid": "48503330011d",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.6738
+ },
+ {
+  "pid": "50ea8330051b",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.992
+ },
+ {
+  "pid": "515afb587a0a",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.716
+ },
+ {
+  "pid": "545263179f09",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0189
+ },
+ {
+  "pid": "54fed28afbcb",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7955
+ },
+ {
+  "pid": "56c9372211fc",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.283
+ },
+ {
+  "pid": "5aef5798c054",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0787
+ },
+ {
+  "pid": "5bb2ec5b64cb",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.4465
+ },
+ {
+  "pid": "5f7407b7669f",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.4699
+ },
+ {
+  "pid": "646c510c58bc",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.7368
+ },
+ {
+  "pid": "662fcee57f3d",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0667
+ },
+ {
+  "pid": "697325f29774",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.9171
+ },
+ {
+  "pid": "6a6e6b62fdc8",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.625
+ },
+ {
+  "pid": "6ae1d8fb0961",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 1.0
+ },
+ {
+  "pid": "6d1b676640d9",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.4745
+ },
+ {
+  "pid": "6f8eb7df619f",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.9623
+ },
+ {
+  "pid": "7190a3def551",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.0103
+ },
+ {
+  "pid": "7287ddc54038",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7241
+ },
+ {
+  "pid": "7c3e32891c68",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.2
+ },
+ {
+  "pid": "7d93a13e528b",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.5029
+ },
+ {
+  "pid": "7f5b4f9f686c",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.5484
+ },
+ {
+  "pid": "80af6268d659",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.3838
+ },
+ {
+  "pid": "81892841f288",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0909
+ },
+ {
+  "pid": "846a4edcad10",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.2459
+ },
+ {
+  "pid": "85820d975a6f",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.1429
+ },
+ {
+  "pid": "863aab6689bb",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0714
+ },
+ {
+  "pid": "8af439b9b192",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.871
+ },
+ {
+  "pid": "8c20bcd8b218",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0353
+ },
+ {
+  "pid": "8fac3edf34a8",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.9313
+ },
+ {
+  "pid": "90a54316910a",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.1642
+ },
+ {
+  "pid": "96864245c131",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.8222
+ },
+ {
+  "pid": "9bccb5454081",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.7447
+ },
+ {
+  "pid": "9fdb40c8141e",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.6941
+ },
+ {
+  "pid": "a392507f8786",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.1818
+ },
+ {
+  "pid": "a43a0721c1e8",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.1786
+ },
+ {
+  "pid": "a55678162d56",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.6444
+ },
+ {
+  "pid": "a957393564f8",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.5591
+ },
+ {
+  "pid": "acc92b102fcb",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.102
+ },
+ {
+  "pid": "b1a0689ebf52",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0893
+ },
+ {
+  "pid": "b72a1f1d7dbc",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.931
+ },
+ {
+  "pid": "b73fb6998209",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7143
+ },
+ {
+  "pid": "b97e2b344a8c",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.6429
+ },
+ {
+  "pid": "b9a6c83ddbc4",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.7302
+ },
+ {
+  "pid": "bac85aa92879",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.9891
+ },
+ {
+  "pid": "bbe65f6b9b74",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.7105
+ },
+ {
+  "pid": "bd4e1cc0f940",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.2
+ },
+ {
+  "pid": "bf827d8fe70a",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.1609
+ },
+ {
+  "pid": "c1fbfd045ada",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0667
+ },
+ {
+  "pid": "c587df23051b",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.1238
+ },
+ {
+  "pid": "c72fac2e18a4",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.8418
+ },
+ {
+  "pid": "c75ef325c52b",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.8556
+ },
+ {
+  "pid": "c9e843714e73",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.8817
+ },
+ {
+  "pid": "c9fcfe669821",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0789
+ },
+ {
+  "pid": "ca11e1541c25",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.9474
+ },
+ {
+  "pid": "cc162eaaef02",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.0103
+ },
+ {
+  "pid": "cda172f00f81",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.6612
+ },
+ {
+  "pid": "ce4636e75057",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.8421
+ },
+ {
+  "pid": "ce924ec02d95",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0909
+ },
+ {
+  "pid": "d40319cf2da6",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.4861
+ },
+ {
+  "pid": "d4ebb1df7a93",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.1515
+ },
+ {
+  "pid": "d76ce5907ee8",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.9024
+ },
+ {
+  "pid": "d79708c148a5",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 0.7619
+ },
+ {
+  "pid": "d7a40bf9acf1",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.1864
+ },
+ {
+  "pid": "d8ef6f1031d6",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.1141
+ },
+ {
+  "pid": "da8f1cfc64d3",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.7301
+ },
+ {
+  "pid": "deb840787b76",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0789
+ },
+ {
+  "pid": "df966fca4c48",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.4811
+ },
+ {
+  "pid": "e009dfad75c4",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.1579
+ },
+ {
+  "pid": "e1b9d07c1724",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.253
+ },
+ {
+  "pid": "e4a5155486d6",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.082
+ },
+ {
+  "pid": "e552be918689",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.1765
+ },
+ {
+  "pid": "e9789142dc06",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0286
+ },
+ {
+  "pid": "e99032108cea",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.055
+ },
+ {
+  "pid": "ec1b40f975df",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7105
+ },
+ {
+  "pid": "ee3706141f00",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.4944
+ },
+ {
+  "pid": "efba88f0525f",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7083
+ },
+ {
+  "pid": "f0492209f7af",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.7969
+ },
+ {
+  "pid": "f6c26e2e1a4c",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.0426
+ },
+ {
+  "pid": "f7026e3d3ab2",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "tier": "S3",
+  "distance": 0.2
+ },
+ {
+  "pid": "f8f3f968f262",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "tier": "S3",
+  "distance": 0.8056
+ },
+ {
+  "pid": "f9a22ee2b2bd",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "tier": "S3",
+  "distance": 0.2083
+ },
+ {
+  "pid": "fafa1ac500c5",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "tier": "S4",
+  "distance": 0.0396
+ },
+ {
+  "pid": "fb608632462b",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "tier": "S4",
+  "distance": 1.0
+ },
+ {
+  "pid": "fcaa01f29320",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "tier": "S4",
+  "distance": 0.7581
+ }
+]

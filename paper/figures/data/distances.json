@@ -1,0 +1,562 @@
+[
+ {
+  "pid": "1969e3eebd73",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "distance": 0.2,
+  "succ": 0
+ },
+ {
+  "pid": "b7fa7bcdd8d0",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "distance": 0.5,
+  "succ": 0
+ },
+ {
+  "pid": "a734cf837029",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "distance": 0.28,
+  "succ": 0
+ },
+ {
+  "pid": "29b073a0e4f3",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "distance": 0.8,
+  "succ": 0
+ },
+ {
+  "pid": "43095d10c293",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "distance": 0.2593,
+  "succ": 0
+ },
+ {
+  "pid": "53322897bc04",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "distance": 0.1489,
+  "succ": 0
+ },
+ {
+  "pid": "a86bb6608456",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "distance": 0.1282,
+  "succ": 0
+ },
+ {
+  "pid": "ffb459024b50",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_lifting",
+  "distance": 0.3571,
+  "succ": 0
+ },
+ {
+  "pid": "afc6b311aed3",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "distance": 0.3333,
+  "succ": 0
+ },
+ {
+  "pid": "4b1984c7e64d",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_lifting",
+  "distance": 0.4667,
+  "succ": 0
+ },
+ {
+  "pid": "d95f866f69e8",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "distance": 0.2,
+  "succ": 0
+ },
+ {
+  "pid": "b722ec980ef2",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "distance": 0.0952,
+  "succ": 0
+ },
+ {
+  "pid": "5c33ddefc93f",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "distance": 0.5,
+  "succ": 0
+ },
+ {
+  "pid": "d664c03db81d",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_lifting",
+  "distance": 0.2308,
+  "succ": 11
+ },
+ {
+  "pid": "fa2f9b908fc4",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "cube_lifting",
+  "distance": 0.2308,
+  "succ": 27
+ },
+ {
+  "pid": "616993ccfad3",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "distance": 0.7566,
+  "succ": 0
+ },
+ {
+  "pid": "dc702b55fff8",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "distance": 0.6154,
+  "succ": 0
+ },
+ {
+  "pid": "0e0d6365d8ae",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "distance": 0.2667,
+  "succ": 0
+ },
+ {
+  "pid": "90b045d2103b",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "distance": 0.9864,
+  "succ": 0
+ },
+ {
+  "pid": "88c506d29d99",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "distance": 0.6757,
+  "succ": 0
+ },
+ {
+  "pid": "9fec67c20d20",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "distance": 0.5319,
+  "succ": 0
+ },
+ {
+  "pid": "d5fcf1e81967",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "distance": 0.2308,
+  "succ": 0
+ },
+ {
+  "pid": "06788121c5ac",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "cube_stack",
+  "distance": 0.8667,
+  "succ": 0
+ },
+ {
+  "pid": "016f6392e871",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "cube_stack",
+  "distance": 0.1343,
+  "succ": 7
+ },
+ {
+  "pid": "718915ea2b1a",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "distance": 0.125,
+  "succ": 7
+ },
+ {
+  "pid": "49b442823ed4",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "distance": 0.4419,
+  "succ": 12
+ },
+ {
+  "pid": "c0c896f94222",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "distance": 0.3333,
+  "succ": 20
+ },
+ {
+  "pid": "e7356f7f0021",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "distance": 0.0455,
+  "succ": 25
+ },
+ {
+  "pid": "65ceca4e9cdb",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "cube_stack",
+  "distance": 0.2105,
+  "succ": 29
+ },
+ {
+  "pid": "81ee85d0f933",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "cube_stack",
+  "distance": 0.04,
+  "succ": 29
+ },
+ {
+  "pid": "c05383192094",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "distance": 0.5429,
+  "succ": 0
+ },
+ {
+  "pid": "b296d8967481",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "distance": 0.4667,
+  "succ": 0
+ },
+ {
+  "pid": "354e3ade0228",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "distance": 0.1316,
+  "succ": 0
+ },
+ {
+  "pid": "e19d3ded68a0",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "distance": 0.6848,
+  "succ": 0
+ },
+ {
+  "pid": "0fa31bc12c81",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "distance": 0.3455,
+  "succ": 0
+ },
+ {
+  "pid": "d99d119f5f06",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "distance": 0.1045,
+  "succ": 0
+ },
+ {
+  "pid": "8c045a27c831",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "distance": 0.0299,
+  "succ": 0
+ },
+ {
+  "pid": "2959a48311b6",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "distance": 0.1111,
+  "succ": 0
+ },
+ {
+  "pid": "0feeed1b6e4a",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "distance": 0.1935,
+  "succ": 0
+ },
+ {
+  "pid": "c5ddb94e26f2",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "distance": 0.0741,
+  "succ": 0
+ },
+ {
+  "pid": "8342c9b02e4a",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "distance": 0.25,
+  "succ": 0
+ },
+ {
+  "pid": "7a333ab97785",
+  "model": "qwen25-coder-7b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "distance": 0.0909,
+  "succ": 0
+ },
+ {
+  "pid": "3bd536fcbb88",
+  "model": "qwen35-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "distance": 0.0693,
+  "succ": 0
+ },
+ {
+  "pid": "dcf251c02bbf",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "distance": 0.2075,
+  "succ": 0
+ },
+ {
+  "pid": "acb91dfbfdf3",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "nut_assembly",
+  "distance": 0.0488,
+  "succ": 0
+ },
+ {
+  "pid": "b6a608c42e2c",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "distance": 0.2973,
+  "succ": 0
+ },
+ {
+  "pid": "692ff5246487",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "nut_assembly",
+  "distance": 0.1923,
+  "succ": 0
+ },
+ {
+  "pid": "72b308ae20c1",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "distance": 0.4324,
+  "succ": 0
+ },
+ {
+  "pid": "203ec1356c6e",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "nut_assembly",
+  "distance": 0.5,
+  "succ": 0
+ },
+ {
+  "pid": "57234b798b89",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "distance": 0.1781,
+  "succ": 1
+ },
+ {
+  "pid": "8a7b8a9113ba",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "nut_assembly",
+  "distance": 0.1304,
+  "succ": 2
+ },
+ {
+  "pid": "7993b2d06474",
+  "model": "gemma3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "distance": 0.7143,
+  "succ": 0
+ },
+ {
+  "pid": "9c02bbf8000b",
+  "model": "qwen3-1.7b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "distance": 0.5897,
+  "succ": 0
+ },
+ {
+  "pid": "143db90b314a",
+  "model": "qwen35-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "distance": 1.0,
+  "succ": 0
+ },
+ {
+  "pid": "596af49dbfc0",
+  "model": "qwen25-coder-3b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "distance": 0.3191,
+  "succ": 0
+ },
+ {
+  "pid": "28da0e2b6638",
+  "model": "qwen3vl-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "distance": 0.4167,
+  "succ": 0
+ },
+ {
+  "pid": "c3db4fcecebf",
+  "model": "qwen3-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "distance": 0.5273,
+  "succ": 0
+ },
+ {
+  "pid": "9aa8b5eb8b62",
+  "model": "qwen3-0.6b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "distance": 0.6111,
+  "succ": 0
+ },
+ {
+  "pid": "6a1443eea0cc",
+  "model": "qwen3-4b",
+  "band": "3-4B",
+  "task": "spill_wipe",
+  "distance": 0.4222,
+  "succ": 0
+ },
+ {
+  "pid": "b21323ef80f7",
+  "model": "qwen3vl-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "distance": 0.0452,
+  "succ": 0
+ },
+ {
+  "pid": "eabe08645dd3",
+  "model": "gemma3-27b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "distance": 0.2889,
+  "succ": 0
+ },
+ {
+  "pid": "202d7235339e",
+  "model": "qwen35-0.8b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "distance": 0.0635,
+  "succ": 0
+ },
+ {
+  "pid": "6455261487f0",
+  "model": "qwen35-2b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "distance": 0.0547,
+  "succ": 0
+ },
+ {
+  "pid": "bca76f283040",
+  "model": "qwen25-coder-1.5b",
+  "band": "<=2B",
+  "task": "spill_wipe",
+  "distance": 0.4583,
+  "succ": 0
+ },
+ {
+  "pid": "6a98c7c543d8",
+  "model": "qwen3-14b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "distance": 0.2973,
+  "succ": 0
+ },
+ {
+  "pid": "182bce0f3411",
+  "model": "qwen3vl-8b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "distance": 0.5238,
+  "succ": 0
+ },
+ {
+  "pid": "885695a8c1ba",
+  "model": "qwen3vl-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "distance": 0.0789,
+  "succ": 7
+ },
+ {
+  "pid": "41168a8604cf",
+  "model": "gemma3-12b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "distance": 0.4615,
+  "succ": 21
+ },
+ {
+  "pid": "d7d45f9310bc",
+  "model": "qwen35-9b",
+  "band": "7-9B",
+  "task": "spill_wipe",
+  "distance": 0.2143,
+  "succ": 22
+ },
+ {
+  "pid": "66b818dc7474",
+  "model": "qwen3-32b",
+  "band": ">=12B",
+  "task": "spill_wipe",
+  "distance": 0.1,
+  "succ": 29
+ }
+]
