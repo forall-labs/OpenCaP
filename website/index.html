@@ -14,13 +14,13 @@
     document.documentElement.setAttribute("data-theme", "light");
   }
 </script>
-<meta name="description" content="OpenCaP repairs every failing robot program written by 21 open-weight models with the smallest edit that makes it work, and records what each edit had to fix.">
+<meta name="description" content="An audit of a code-as-policy benchmark with 21 open-weight models, and the three things its success rate hides: silent failures, a fragile protocol, and how far a failing program is from working.">
 <meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Forall Labs">
-<meta property="og:title" content="OpenCaP: How Open-Weight Models Fail at Writing Robot Code">
-<meta property="og:description" content="Remove the high-level helpers and coordinate-frame errors jump from 4% to 47% of failing programs, while larger models lose their advantage.">
+<meta property="og:title" content="OpenCaP: What Does the Success Rate Hide?">
+<meta property="og:description" content="Larger models fail less often, but nearly always silently; seventeen pipeline bugs produced plausible scores; and one score of zero covers one-line fixes and rewrites.">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,6 +407,54 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
   .px-tags li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
   .px-count { margin-left: 0; }
 }
+/* --- API settings, in the paper's colours (checked for both themes) --- */
+:root { --a-priv: #615ced; --a-sens: #8c2f20; --a-noex: #c0168f; --a-retry: #d97706; }
+:root[data-theme="dark"] { --a-priv: #8682f8; --a-sens: #c2482f; --a-noex: #d94fb4; --a-retry: #c9870f; }
+.a-priv { --c: var(--a-priv); } .a-sens { --c: var(--a-sens); } .a-noex { --c: var(--a-noex); } .a-retry { --c: var(--a-retry); }
+.findings.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .findings.three { grid-template-columns: minmax(0, 1fr); } }
+.finding h3 { font-size: 1.12rem; }
+.finding a.src { color: var(--accent); }
+.steps.apis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+@media (max-width: 1000px) { .steps.apis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps.apis { grid-template-columns: minmax(0, 1fr); } }
+.steps.apis .step { border-top: 3px solid var(--c); }
+.bar { width: max(2px, calc(var(--v) / var(--max, 5) * 100%)); }
+.bar b i { font-style: normal; color: var(--text-faint); margin-left: .4em; }
+.units { display: grid; gap: var(--s-2); }
+.unit { display: grid; grid-template-columns: 100px minmax(0, 1fr) 190px; gap: var(--s-2); align-items: center; }
+.split { display: flex; gap: 2px; height: 28px; }
+.split > div { background: var(--c); border-radius: 4px; color: #fff; font: 600 .8rem/28px var(--mono); padding-left: .6rem; }
+.split > .a-retry { color: #141413; }
+.unit-p { font-size: var(--t-small); color: var(--text-soft); text-align: right; }
+.unit-p sup { line-height: 0; }
+@media (max-width: 700px) { .unit { grid-template-columns: minmax(0, 1fr); gap: .35rem; } .unit-p { text-align: left; } }
+.dh { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); align-items: end; min-height: 8rem; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+.dh-col { display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; }
+.dh-dot { appearance: none; padding: 0; width: min(18px, 88%); aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--a-priv); background: transparent; cursor: pointer; transition: transform .15s, background-color .15s; }
+.dh-dot.near { background: var(--a-priv); }
+.dh-dot:hover, .dh-dot:focus-visible { transform: scale(1.25); background: color-mix(in srgb, var(--a-priv) 55%, transparent); }
+.dh-axis { display: flex; justify-content: space-between; font-size: var(--t-micro); color: var(--text-faint); margin-top: .4rem; font-variant-numeric: tabular-nums; }
+.dh-label { text-align: center; font-size: var(--t-small); color: var(--text-soft); margin: .3rem 0 0; }
+.table-wrap.text th, .table-wrap.text td { text-align: left; white-space: normal; font-family: var(--sans); font-size: var(--t-small); }
+.table-wrap.text td:nth-child(n+2) { color: var(--text-soft); }
+.recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--s-2) var(--s-4); padding: 0; list-style: none; counter-reset: rec; }
+.recs li { counter-increment: rec; border-top: 1px solid var(--line); padding-top: var(--s-2); font-size: var(--t-small); line-height: 1.6; color: var(--text-soft); }
+.recs li::before { content: counter(rec); display: block; font: 500 var(--t-micro)/1.6 var(--mono); color: var(--accent); }
+.recs b { color: var(--text); }
+.rp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.rp-shot { position: relative; min-width: 0; }
+.rp-shot img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.rp-shot .cmp-label { white-space: nowrap; }
+@media (max-width: 600px) { .bar b i { display: none; } .rp-shot .cmp-label { top: 8px; left: 8px; padding: 4px 8px; } }
+.code-card .code.diff { padding: .7rem 0; border-bottom: 1px solid var(--line-soft); max-height: 13rem; overflow: auto; }
+.code.diff .l { padding-left: 2.4em; text-indent: 0; }
+.code.diff .l::before { counter-increment: none; width: 1.6em; opacity: 1; }
+.code.diff .del { background: color-mix(in srgb, #db3d23 12%, transparent); } .code.diff .del::before { content: "\2212"; color: var(--text); }
+.code.diff .add { background: color-mix(in srgb, #248a4a 14%, transparent); } .code.diff .add::before { content: "+"; color: var(--text); }
+.rp-note { margin: 0; padding: .8rem 1rem .2rem; font-size: var(--t-small); line-height: 1.5; color: var(--text-soft); }
+.rp-note b { color: var(--text); }
+.replay .pick { margin: .6rem 1rem 1rem; }
 </style>
 <link rel="stylesheet" href="static/fl-page.css">
 </head>
@@ -458,9 +506,9 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
     <p class="kicker"><a href="https://forall-labs.github.io/projects/">Projects</a><span class="dot" aria-hidden="true"></span><span>Robot code</span><span class="dot" aria-hidden="true"></span><span>Open-weight models</span></p>
     <div class="title-block">
       <h1>OpenCaP</h1>
-      <p class="dek">How open-weight models fail at writing robot code, and the smallest fix for each failure</p>
+      <p class="dek">What does the success rate hide? Auditing open-weight code-as-policy benchmarks for deployment</p>
     </div>
-    <p class="standfirst">Twenty-one open-weight models write programs that control a robot. For every program that fails, we find the smallest edit that makes it work, keeping the model's own code, and record what that edit had to fix.</p>
+    <p class="standfirst">We re-run a robot-code benchmark with 21 open-weight models, from 0.6B to 32B parameters, on a machine we control. Its success rate leaves out three things a deployment team needs: how a program fails, how the score was produced, and how far a failure is from working.</p>
     <dl class="byline">
       <div><dt class="label">Author</dt><dd>Sajjad Pakdamansavoji</dd></div>
       <div><dt class="label">Affiliation</dt><dd>Forall Labs</dd></div>
@@ -479,117 +527,168 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
         Write-up</a>
       <a class="btn" href="#citation">BibTeX</a>
     </div>
-    <!-- A real failing program from the grid (results/tags_reduced.json, pid f9a22ee2b2bd), comments and
-         blank lines removed. The marks follow the three causes its repair had to fix, as tagged. -->
-    <figure class="hero-visual code-card" id="hero-code" aria-label="A failing program written by Qwen2.5-Coder 7B for cube lifting at API level S3, with its three defects marked">
-      <div class="cc-head"><span class="cc-file">cube_lifting.py</span><span class="cc-model">Qwen2.5-Coder 7B</span><span class="lvl" title="API level S3: perception, IK and the gripper only">S3</span></div>
-      <pre class="code"><code><span class="l">obs = <span class="tk-f">get_observation</span>()</span><span class="l">rgb = obs[<span class="tk-s">"robot0_robotview"</span>][<span class="tk-s">"images"</span>][<span class="tk-s">"rgb"</span>]</span><span class="l">intrinsics = obs[<span class="tk-s">"robot0_robotview"</span>][<span class="tk-s">"intrinsics"</span>]</span><span class="l">masks = <span class="tk-f">segment_sam3_text_prompt</span>(rgb, text_prompt=<span class="tk-s">"red cube"</span>)</span><span class="l">best_mask = <span class="tk-f">max</span>(masks, key=<span class="tk-k">lambda</span> d: d[<span class="tk-s">"score"</span>])</span><span class="l">depth = obs[<span class="tk-s">"robot0_robotview"</span>][<span class="tk-s">"images"</span>][<span class="tk-s">"depth"</span>]</span><span class="l">grasp_poses, grasp_scores = <span class="tk-f">plan_grasp</span>(depth, intrinsics, best_mask[<span class="tk-s">"mask"</span>])</span><span class="l">best_idx = grasp_scores.<span class="tk-f">argmax</span>()</span><span class="l">best_T = grasp_poses[best_idx]  <span class="tk-c"># (4, 4)</span></span><span class="l"><span class="tk-f">move_to_joints</span>(<span class="tk-f">solve_ik</span>(<mark class="f-FRAME">best_T[:3, 3]</mark>, <mark class="f-SEMANTIC">best_T[:3, :3].T @ np.array([0, 0, 1])</mark>))</span><span class="l"><mark class="f-STRUCTURE"><span class="tk-f">close_gripper</span>()</mark></span><span class="l"><span class="tk-f">move_to_joints</span>(<span class="tk-f">solve_ik</span>(<mark class="f-FRAME">best_T[:3, 3]</mark> + np.<span class="tk-f">array</span>([<span class="tk-n">0</span>, <span class="tk-n">0</span>, <span class="tk-n">0.1</span>]), <mark class="f-SEMANTIC">best_T[:3, :3].T @ np.array([0, 0, 1])</mark>))</span><span class="l"><mark class="f-STRUCTURE"><span class="tk-f">open_gripper</span>()</mark></span></code></pre>
-      <ul class="cc-defects">
-        <li><button type="button" class="f-FRAME" data-f="FRAME" aria-pressed="false"><span class="fam">Frame</span><span>The grasp pose is in the camera's frame and is used as a world position.</span></button></li>
-        <li><button type="button" class="f-SEMANTIC" data-f="SEMANTIC" aria-pressed="false"><span class="fam">Semantic</span><span>The orientation is passed as R&#7488; @ [0, 0, 1], a 3-vector.</span></button></li>
-        <li><button type="button" class="f-STRUCTURE" data-f="STRUCTURE" aria-pressed="false"><span class="fam">Structure</span><span>The gripper closes, lifts and then opens: the cube is let go after the lift.</span></button></li>
-      </ul>
+    <!-- Two silent failures replayed verbatim, next to their verified minimal repairs on the same seeded scene
+         (paper/figures/data/replay_jobs.json: lift_wrong_target, pid b722ec980ef2; nut_frame, pid 3bd536fcbb88). -->
+    <figure class="hero-visual code-card replay" id="hero-replay" aria-label="A failing program and its repair, replayed on the same scene">
+      <div class="cc-head"><span class="cc-file" id="rp-file">cube_lifting.py</span><span class="cc-model" id="rp-model">Qwen3.5 4B</span></div>
+      <div class="rp-pair">
+        <div class="rp-shot"><img id="rp-orig" src="static/replay-lift-orig.jpg" width="720" height="720" alt="The gripper is closed on the red cube, which is still on the table."><span class="cmp-label l">As written: 0/30</span></div>
+        <div class="rp-shot"><img id="rp-fix" src="static/replay-lift-fix.jpg" width="720" height="720" alt="After the repair the gripper holds the red cube above the table."><span class="cmp-label l">Repaired: 30/30</span></div>
+      </div>
+      <pre class="code diff" id="rp-diff" tabindex="0" aria-label="The lines the repair changes"></pre>
+      <p class="rp-note"><b>No error raised.</b> <span id="rp-note"></span></p>
+      <div class="pick" role="group" aria-label="Example" id="rp-pick">
+        <button type="button" data-k="lift" aria-pressed="true">Cube lifting</button>
+        <button type="button" data-k="nut" aria-pressed="false">Nut insertion</button>
+      </div>
     </figure>
   </header>
 
   <nav class="toc" aria-label="On this page">
     <div class="toc-inner">
       <span class="toc-name">OpenCaP</span>
-      <a href="#method">How it works</a>
-      <a href="#results">What fails</a>
-      <a href="#scale">Model size</a>
+      <a href="#setup">Setup</a>
+      <a href="#failure">Failure type</a>
+      <a href="#protocol">Protocol</a>
+      <a href="#granularity">Granularity</a>
       <a href="#programs">Programs</a>
-      <a href="#checks">Checks</a>
+      <a href="#recommend">Recommendations</a>
       <a class="toc-cite" href="#citation">Cite</a>
     </div>
   </nav>
 
-  <p id="abstract">Language models can write Code-as-Policies programs that drive a robot, and success rate is how they are usually compared. Success rate says how often a program fails but not why. <strong>OpenCaP</strong> takes every failing program from a grid of 21 open-weight models, four manipulation tasks in CaP-X and three levels of robot API, repairs each with the smallest edit that makes it work, and tags each cause the repair had to fix.</p>
-  <p>The level of the API decides what goes wrong. With high-level helpers, failures are mostly not about robotics: an uncalled function, a shadowed primitive, a missing final action, the wrong object. Remove the helpers, leaving only perception, inverse kinematics and the gripper, and coordinate-frame errors jump from 4% to 47% of failing programs, misread API calls from 26% to 60%, and the larger models lose their advantage: their failing programs carry about twice as many defects as before.</p>
+  <p id="abstract">Code-as-policy agents write programs that control robots, and benchmarks rank them by success rate. Their leaderboards focus on large frontier models, often behind closed APIs, and leave out what a deployment team needs: results for small open-weight models, what is lost by choosing a smaller one, and an evaluation the team can inspect. <strong>OpenCaP</strong> re-runs <a href="https://github.com/capgym/cap-x">CaP-X</a> with models anyone can download, stores every request, program and episode, and finds three gaps in what the rate reports.</p>
 
-  <div class="wide findings" role="list" aria-label="Key numbers">
-    <div class="finding" role="listitem"><span class="big">4% → 47%</span><p>of failing programs carry a coordinate-frame error once the high-level helpers are removed: camera values used as world coordinates, wxyz and xyzw mixed up.</p><span class="src">FRAME, S1 against S3/S4</span></div>
-    <div class="finding" role="listitem"><span class="big">26% → 60%</span><p>carry an interface error: a misread return value or argument, a wrong prompt, an unbound name.</p><span class="src">INTERFACE, S1 against S3/S4</span></div>
-    <div class="finding" role="listitem"><span class="big">2×</span><p>defects per failing program for the 12B and larger models at S3/S4 compared with S1, 3.33 against 1.54. It holds for all 15 models of 3B and up.</p><span class="src">Mann-Whitney p = 0.0002</span></div>
-    <div class="finding" role="listitem"><span class="big">7,560</span><p>trials: 21 models, 4 tasks, 3 API levels, 30 fixed scenes each, with greedy decoding.</p><span class="src">Qwen3, Qwen3-VL, Qwen3.5, Gemma 3</span></div>
+  <div class="wide findings three" role="list" aria-label="The three gaps">
+    <div class="finding" role="listitem"><span class="big">51 of 70</span><h3>Failure type</h3><p>failing programs raise no error with the privileged API. They run to the end and move the arm wrongly. The larger the model, the more often its failures are silent.</p><a class="src" href="#failure">How programs fail</a></div>
+    <div class="finding" role="listitem"><span class="big">17 bugs</span><h3>Protocol</h3><p>in our own pipeline each produced a plausible score instead of an error. Six sat in the serving stack, the layer a closed API hides.</p><a class="src" href="#protocol">How the score is produced</a></div>
+    <div class="finding" role="listitem"><span class="big">55 at 0/30</span><h3>Granularity</h3><p>programs share one score. Nine need at most a tenth of their lines changed; others are rewrites. And scores do not transfer: 26.5% becomes 2.8% at the sensor API.</p><a class="src" href="#granularity">What pass/fail cannot show</a></div>
   </div>
 
-  <h2 class="sec" id="method">How OpenCaP works</h2>
-  <p>Each failing program is treated as evidence of a specific mistake, not as a zero. The repair is the measurement: the smaller the edit that makes a program work, the closer the model was, and the edit itself names what was wrong.</p>
+  <h2 class="sec" id="setup">What we ran</h2>
+  <p>Twenty-one instruction-tuned open-weight models write programs for four single-arm tasks: lifting a cube, stacking two cubes, wiping a spill and inserting a nut onto a peg. Each program runs on the same 30 seeded scenes, for 7,560 episodes in all. What changes is how much of the work the API does for the model.</p>
 
-  <ol class="wide steps">
-    <li class="step"><span class="num">Step 01</span><h3>Run the grid</h3><p>Every model writes one program per task and API level, run on 30 fixed scenes. <b>S1</b> offers helpers such as <code>get_object_pose</code> and <code>goto_pose</code>. <b>S3</b> keeps only perception (SAM3, Molmo, Contact-GraspNet), <code>solve_ik</code>, <code>move_to_joints</code> and the gripper. <b>S4</b> also removes the worked example.</p></li>
-    <li class="step"><span class="num">Step 02</span><h3>Repair minimally</h3><p>Each failing program gets the smallest edit that makes it pass, keeping the model's code. A repair is accepted when no scene fails in all <i>k</i> draws, with <i>k</i> calibrated per task on the task's own reference program. Workarounds any correct program would need are shared and never counted as defects.</p></li>
-    <li class="step"><span class="num">Step 03</span><h3>Tag the cause</h3><p>Each repair gets one tag per distinct cause, in six families: syntax, structure, interface, semantic, trajectory and frame. 70 failing programs at S1 and 169 at S3/S4 are tagged, 116 of them against a verified repair.</p></li>
+  <ol class="wide steps apis">
+    <li class="step a-priv"><h3>Privileged API</h3><p>The program asks the simulator where an object is and moves the arm to a target pose. No perception or geometry is needed.</p></li>
+    <li class="step a-sens"><h3>Sensor API</h3><p>Only what a real robot offers: camera images, segmentation and grasp planning, inverse kinematics and joint commands.</p></li>
+    <li class="step a-noex"><h3>Sensor API, no example</h3><p>The same calls, without the worked example in the prompt.</p></li>
+    <li class="step a-retry"><h3>Retry loop</h3><p>High-level calls answered from the cameras. The model reads the text output and errors of each run, and may write up to twelve programs per scene. This adds 2,490 episodes.</p></li>
   </ol>
 
-  <h2 class="sec" id="results">Lowering the API changes what fails</h2>
-  <p>At S1 the API returns world poses, so frame errors almost never happen. At S3 and S4 the model must turn camera-frame detections into world coordinates itself, and that is where it breaks. The rise holds on every task, and with unverified records removed.</p>
-
-  <figure class="wide fig" aria-labelledby="fam-cap">
+  <figure class="wide fig" aria-labelledby="succ-cap">
     <div class="chart-card">
-      <div class="chart-legend" aria-hidden="true"><span><i class="dot s1"></i>S1, high-level helpers (n = 70)</span><span><i class="dot s34"></i>S3/S4, perception and IK only (n = 154)</span></div>
-      <div class="dumbbell" role="img" aria-label="Share of failing programs with at least one defect in each family. FRAME rises from 4% to 47%, INTERFACE from 26% to 60%, TRAJECTORY falls from 47% to 19%, STRUCTURE goes from 29% to 35%, SEMANTIC stays at 94 to 95%.">
-        <div class="db-axis" aria-hidden="true"><span style="left:0%">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
-        <div class="db-row"><button type="button" class="db-name" data-f="FRAME" title="Show the frame programs in Figure 3">Frame</button><div class="db-track"><i class="db-link" style="left:4%;width:43%"></i><i class="db-ci s1" style="left:1%;width:11%"></i><i class="db-ci s34" style="left:40%;width:15%"></i><i class="db-pt s1" style="left:4%"></i><i class="db-pt s34" style="left:47%"></i></div><span class="db-val">4% → <b>47%</b></span></div>
-        <div class="db-row"><button type="button" class="db-name" data-f="INTERFACE" title="Show the interface programs in Figure 3">Interface</button><div class="db-track"><i class="db-link" style="left:26%;width:34%"></i><i class="db-ci s1" style="left:17%;width:20%"></i><i class="db-ci s34" style="left:52%;width:15%"></i><i class="db-pt s1" style="left:26%"></i><i class="db-pt s34" style="left:60%"></i></div><span class="db-val">26% → <b>60%</b></span></div>
-        <div class="db-row"><button type="button" class="db-name" data-f="TRAJECTORY" title="Show the trajectory programs in Figure 3">Trajectory</button><div class="db-track"><i class="db-link" style="left:19%;width:28%"></i><i class="db-ci s1" style="left:36%;width:23%"></i><i class="db-ci s34" style="left:14%;width:12%"></i><i class="db-pt s1" style="left:47%"></i><i class="db-pt s34" style="left:19%"></i></div><span class="db-val">47% → <b>19%</b></span></div>
-        <div class="db-row"><button type="button" class="db-name" data-f="STRUCTURE" title="Show the structure programs in Figure 3">Structure</button><div class="db-track"><i class="db-link" style="left:29%;width:6%"></i><i class="db-ci s1" style="left:19%;width:21%"></i><i class="db-ci s34" style="left:28%;width:15%"></i><i class="db-pt s1" style="left:29%"></i><i class="db-pt s34" style="left:35%"></i></div><span class="db-val">29% → <b>35%</b></span></div>
-        <div class="db-row"><button type="button" class="db-name" data-f="SEMANTIC" title="Show the semantic programs in Figure 3">Semantic</button><div class="db-track"><i class="db-link" style="left:94%;width:1%"></i><i class="db-ci s1" style="left:86%;width:12%"></i><i class="db-ci s34" style="left:90%;width:7%"></i><i class="db-pt s1" style="left:94%"></i><i class="db-pt s34" style="left:95%"></i></div><span class="db-val">94% → <b>95%</b></span></div>
-      </div>
+      <div class="chart-legend" aria-hidden="true"><span><i class="sq a-priv"></i>Privileged API</span><span><i class="sq a-retry"></i>Retry loop</span><span><i class="sq a-sens"></i>Sensor API</span><span><i class="sq a-noex"></i>Sensor API, no example</span></div>
+      <div class="bands" role="img" aria-label="Scenes solved by model size. ≤ 2B: Privileged API 0.0%, Retry loop 1.0%, Sensor API 0.0%, Sensor API, no example 0.0%; 3–4B: Privileged API 12.0%, Retry loop 6.8%, Sensor API 0.0%, Sensor API, no example 0.0%; 7–9B: Privileged API 36.0%, Retry loop 14.0%, Sensor API 1.9%, Sensor API, no example 0.0%; ≥ 12B: Privileged API 58.9%, Retry loop 34.2%, Sensor API 8.6%, Sensor API, no example 1.1%.">
+        <div class="band"><span class="band-name">≤ 2B</span><div class="bars"><div class="bar a-priv" style="--v:0.00;--max:66" title="Privileged API, ≤ 2B: 0 of 720 scenes"><b>0%</b></div><div class="bar a-retry" style="--v:1.01;--max:66" title="Retry loop, ≤ 2B: 7 of 690 scenes"><b>1.0%</b></div><div class="bar a-sens" style="--v:0.00;--max:66" title="Sensor API, ≤ 2B: 0 of 720 scenes"><b>0%</b></div><div class="bar a-noex" style="--v:0.00;--max:66" title="Sensor API, no example, ≤ 2B: 0 of 720 scenes"><b>0%</b></div></div></div>
+        <div class="band"><span class="band-name">3–4B</span><div class="bars"><div class="bar a-priv" style="--v:12.00;--max:66" title="Privileged API, 3–4B: 72 of 600 scenes"><b>12.0%</b></div><div class="bar a-retry" style="--v:6.83;--max:66" title="Retry loop, 3–4B: 41 of 600 scenes"><b>6.8%</b></div><div class="bar a-sens" style="--v:0.00;--max:66" title="Sensor API, 3–4B: 0 of 600 scenes"><b>0%</b></div><div class="bar a-noex" style="--v:0.00;--max:66" title="Sensor API, no example, 3–4B: 0 of 600 scenes"><b>0%</b></div></div></div>
+        <div class="band"><span class="band-name">7–9B</span><div class="bars"><div class="bar a-priv" style="--v:36.04;--max:66" title="Privileged API, 7–9B: 173 of 480 scenes"><b>36.0%</b></div><div class="bar a-retry" style="--v:13.96;--max:66" title="Retry loop, 7–9B: 67 of 480 scenes"><b>14.0%</b></div><div class="bar a-sens" style="--v:1.88;--max:66" title="Sensor API, 7–9B: 9 of 480 scenes"><b>1.9%</b></div><div class="bar a-noex" style="--v:0.00;--max:66" title="Sensor API, no example, 7–9B: 0 of 480 scenes"><b>0%</b></div></div></div>
+        <div class="band"><span class="band-name">≥ 12B</span><div class="bars"><div class="bar a-priv" style="--v:58.89;--max:66" title="Privileged API, ≥ 12B: 424 of 720 scenes"><b>58.9%</b></div><div class="bar a-retry" style="--v:34.17;--max:66" title="Retry loop, ≥ 12B: 246 of 720 scenes"><b>34.2%</b></div><div class="bar a-sens" style="--v:8.61;--max:66" title="Sensor API, ≥ 12B: 62 of 720 scenes"><b>8.6%</b></div><div class="bar a-noex" style="--v:1.11;--max:66" title="Sensor API, no example, ≥ 12B: 8 of 720 scenes"><b>1.1%</b></div></div></div>
+        </div>
     </div>
-    <figcaption id="fam-cap"><span class="fig-n">Figure 1.</span>Share of failing programs with at least one defect in each family, with Wilson 95% intervals. Frame and interface errors rise sharply once the helpers are gone. Trajectory falls because S1's approach-height argument, the source of most S1 trajectory tags, does not exist at S3/S4: that reflects the API, not the models. Semantic slips are near-universal at every level. Choose a family to read its programs in Figure 3.</figcaption>
+    <figcaption id="succ-cap"><span class="fig-n">Figure 1.</span>Share of scenes solved, by model size and API. With the privileged API success rises steeply with size, from zero for every model up to 2B. The same models at the sensor API fall from 26.5% overall to 2.8%, and to 0.3% without the example; no model below 7B solves a single scene there. The retry loop reaches 14.5%, with a higher-level API than the sensor levels.</figcaption>
   </figure>
 
+  <h2 class="sec" id="failure">Larger models fail less often, but silently</h2>
+  <p>A failing program either raises an error, which stops the robot, or fails silently: it runs every line and moves the arm to the wrong place. The success rate counts both alike. With the privileged API, 51 of 70 failing programs are silent, and the share climbs from 10 of 24 up to 2B to 13 of 13 at 12B and above. Small models tend to write code that does not run. Large models write code that runs, and when it is wrong, it is wrong silently.</p>
+
+  <figure class="wide fig" aria-labelledby="sil-cap">
+    <div class="chart-card">
+      <div class="chart-legend" aria-hidden="true"><span><i class="sq a-priv"></i>Privileged API (n = 70)</span><span><i class="sq a-sens"></i>Sensor levels (n = 169)</span></div>
+      <div class="bands" role="img" aria-label="Failing programs that never raise an error. Privileged API ≤ 2B: 10 of 24; Sensor levels ≤ 2B: 21 of 48; Privileged API 3–4B: 16 of 20; Sensor levels 3–4B: 14 of 40; Privileged API 7–9B: 12 of 13; Sensor levels 7–9B: 12 of 32; Privileged API ≥ 12B: 13 of 13; Sensor levels ≥ 12B: 24 of 49.">
+        <div class="band"><span class="band-name">≤ 2B</span><div class="bars"><div class="bar a-priv" style="--v:41.7;--max:125" title="Privileged API, ≤ 2B: 10 of 24 failing programs never raise an error"><b>42% <i>10 of 24</i></b></div><div class="bar a-sens" style="--v:43.8;--max:125" title="Sensor levels, ≤ 2B: 21 of 48 failing programs never raise an error"><b>44% <i>21 of 48</i></b></div></div></div>
+        <div class="band"><span class="band-name">3–4B</span><div class="bars"><div class="bar a-priv" style="--v:80.0;--max:125" title="Privileged API, 3–4B: 16 of 20 failing programs never raise an error"><b>80% <i>16 of 20</i></b></div><div class="bar a-sens" style="--v:35.0;--max:125" title="Sensor levels, 3–4B: 14 of 40 failing programs never raise an error"><b>35% <i>14 of 40</i></b></div></div></div>
+        <div class="band"><span class="band-name">7–9B</span><div class="bars"><div class="bar a-priv" style="--v:92.3;--max:125" title="Privileged API, 7–9B: 12 of 13 failing programs never raise an error"><b>92% <i>12 of 13</i></b></div><div class="bar a-sens" style="--v:37.5;--max:125" title="Sensor levels, 7–9B: 12 of 32 failing programs never raise an error"><b>38% <i>12 of 32</i></b></div></div></div>
+        <div class="band"><span class="band-name">≥ 12B</span><div class="bars"><div class="bar a-priv" style="--v:100.0;--max:125" title="Privileged API, ≥ 12B: 13 of 13 failing programs never raise an error"><b>100% <i>13 of 13</i></b></div><div class="bar a-sens" style="--v:49.0;--max:125" title="Sensor levels, ≥ 12B: 24 of 49 failing programs never raise an error"><b>49% <i>24 of 49</i></b></div></div></div>
+        </div>
+    </div>
+    <figcaption id="sil-cap"><span class="fig-n">Figure 2.</span>Share of failing programs that never raise an error, by model size. A program counts as raising if any of its 30 episodes ended in an error, so silent failures are, if anything, undercounted. At the sensor levels there are more ways to misuse the API, 71 of 169 are silent, and the share shows no trend with size.</figcaption>
+  </figure>
+
+  <p><strong>A retry loop that reads text does not remove them.</strong> An error message reached the model in 531 of 2,490 retry-loop episodes, and 12 of those ended in success. Of the loop’s 361 successes, 349 came without one. After the loop, 47 of 81 failing configurations still fail without an error.</p>
+
+  <h2 class="sec" id="protocol">A plausible number is not a sound one</h2>
+  <p>We audited our own pipeline from the serving stack to the scoring harness. Seventeen bugs each produced a clean score that read as a finding about the models. The ones that survived longest fell along the axis under study: ten headline findings reversed once the bugs were fixed, and all ten were claims about scale.</p>
+
   <figure class="wide fig">
-    <figcaption class="above"><span class="fig-n">Table 1.</span>Share of failing programs with at least one tag in each family, with Wilson 95% intervals and Fisher's exact test between S1 and S3/S4. The verified-only column keeps the 116 programs tagged against a verified minimal repair.</figcaption>
-    <div class="table-wrap" role="region" aria-label="Defect families by API level" tabindex="0">
+    <figcaption class="above"><span class="fig-n">Table 1.</span>Seven of the seventeen bugs, and the result each would have left us reporting.</figcaption>
+    <div class="table-wrap text" role="region" aria-label="Pipeline bugs" tabindex="0">
       <table>
-        <thead><tr><th>Family</th><th>S1 (n = 70)</th><th>S3/S4 (n = 154)</th><th>Verified only (n = 116)</th><th>Fisher p</th></tr></thead>
+        <thead><tr><th>Bug</th><th>Where</th><th>What we would have reported</th></tr></thead>
         <tbody>
-          <tr class="ours"><td>Frame</td><td>4% [1, 12]</td><td>47% [40, 55]</td><td>48%</td><td>≈1e-11</td></tr>
-          <tr class="ours"><td>Interface</td><td>26% [17, 37]</td><td>60% [52, 67]</td><td>52%</td><td>≈3e-6</td></tr>
-          <tr><td>Trajectory</td><td>47% [36, 59]</td><td>19% [14, 26]</td><td>23%</td><td>≈5e-5</td></tr>
-          <tr><td>Structure</td><td>29% [19, 40]</td><td>35% [28, 43]</td><td>33%</td><td>n.s.</td></tr>
-          <tr><td>Semantic</td><td>94% [86, 98]</td><td>95% [90, 97]</td><td>93%</td><td>1.0</td></tr>
+          <tr><td>Readiness probe read a config flag</td><td>Serving</td><td>Episodes from the wrong model’s weights</td></tr>
+          <tr><td>Reasoning tokens left in the program</td><td>Serving</td><td>Syntax errors zeroing 11 of 21 models</td></tr>
+          <tr><td>“Stopped: length” logged as “finished”</td><td>Serving</td><td>Truncation read as model error (30% of requests up to 2B, 3% from 12B)</td></tr>
+          <tr><td>Prefix cache shared across runs</td><td>Serving</td><td>One program at 27/30 fresh, 0/30 on reuse</td></tr>
+          <tr><td>Greedy decoding on another GPU</td><td>Serving</td><td>A different program in 17 of 34 configurations</td></tr>
+          <tr><td>Seed fix reached 1 of 4 simulators</td><td>Simulator</td><td>Random scenes on three tasks, so invalid paired tests</td></tr>
+          <tr><td>Parallel simulator workers</td><td>Simulator</td><td>One scene fails 0 of 16 runs with one worker, 8–11 of 16 with more</td></tr>
         </tbody>
       </table>
     </div>
   </figure>
 
-  <h2 class="sec" id="scale">The scale advantage disappears</h2>
-  <p>With helpers, a larger model's failing programs are cleaner: defects per failing program fall from 4.2 at 2B and below to 1.5 at 7B and above. Without them, every size band sits between 3.2 and 4.6. Frame errors appear for 19 of the 21 models at S3/S4, against 3 of 21 at S1; the two exceptions are the smallest models, whose programs fail before reaching any coordinate math.</p>
+  <p>Even with the bugs fixed, the score moves. At temperature 0.7, five samples from one 27B model on nut insertion score 0, 0, 0, 15 and 0 of 30. And a comparison depends on what it counts: each program runs on 30 scenes, which are not 30 independent samples from the model.</p>
 
-  <figure class="wide fig" aria-labelledby="band-cap">
+  <figure class="wide fig" aria-labelledby="unit-cap">
     <div class="chart-card">
-      <div class="chart-legend" aria-hidden="true"><span><i class="sq s1"></i>S1</span><span><i class="sq s3"></i>S3</span><span><i class="sq s4"></i>S4</span></div>
-      <div class="bands" role="img" aria-label="Mean defect tags per failing program by model size. Up to 2B: S1 4.17, S3 4.10, S4 3.20. 3 to 4B: 2.70, 4.61, 3.82. 7 to 9B: 1.54, 3.53, 3.56. 12B and up: 1.54, 3.46, 3.21.">
-        <div class="band"><span class="band-name">≤ 2B</span><div class="bars"><div class="bar s1" style="--v:4.17"><b>4.17</b></div><div class="bar s3" style="--v:4.10"><b>4.10</b></div><div class="bar s4" style="--v:3.20"><b>3.20</b></div></div></div>
-        <div class="band"><span class="band-name">3–4B</span><div class="bars"><div class="bar s1" style="--v:2.70"><b>2.70</b></div><div class="bar s3" style="--v:4.61"><b>4.61</b></div><div class="bar s4" style="--v:3.82"><b>3.82</b></div></div></div>
-        <div class="band"><span class="band-name">7–9B</span><div class="bars"><div class="bar s1" style="--v:1.54"><b>1.54</b></div><div class="bar s3" style="--v:3.53"><b>3.53</b></div><div class="bar s4" style="--v:3.56"><b>3.56</b></div></div></div>
-        <div class="band"><span class="band-name">≥ 12B</span><div class="bars"><div class="bar s1" style="--v:1.54"><b>1.54</b></div><div class="bar s3" style="--v:3.46"><b>3.46</b></div><div class="bar s4" style="--v:3.21"><b>3.21</b></div></div></div>
+      <div class="chart-legend" aria-hidden="true"><span><i class="sq a-priv"></i>Privileged API ahead</span><span><i class="sq a-retry"></i>Retry loop ahead</span></div>
+      <div class="units">
+        <div class="unit"><span class="band-name">By scene</span><div class="split" role="img" aria-label="By scene: privileged API ahead on 443, retry loop on 135"><div class="a-priv" style="flex:443" title="Privileged API ahead on 443 scenes">443</div><div class="a-retry" style="flex:135" title="Retry loop ahead on 135 scenes">135</div></div><span class="unit-p">McNemar <i>p</i> = 3 × 10<sup>−39</sup></span></div>
+        <div class="unit"><span class="band-name">By program</span><div class="split" role="img" aria-label="By program: privileged API ahead on 23, retry loop on 16"><div class="a-priv" style="flex:23" title="Privileged API ahead on 23 programs">23</div><div class="a-retry" style="flex:16" title="Retry loop ahead on 16 programs">16</div></div><span class="unit-p">sign test <i>p</i> = 0.34</span></div>
       </div>
     </div>
-    <figcaption id="band-cap"><span class="fig-n">Figure 2.</span>Mean defect tags per failing program, by model size and API level. At S1 the count falls with scale; at S3 and S4 it does not. With an automated tagger instead of the filed tags, the S1 row reads 3.21 to 1.15, the same direction.</figcaption>
+    <figcaption id="unit-cap"><span class="fig-n">Figure 3.</span>The same comparison in two units, over the 83 model-task configurations both settings produced. Only scenes and programs whose outcome differs are counted. A test that also weighs how far each program moved puts the privileged API ahead by 3.7 scenes (Wilcoxon <i>p</i> = 0.01), still some 37 orders of magnitude weaker than the scene count.</figcaption>
   </figure>
 
+  <h2 class="sec" id="granularity">One zero, many distances to a fix</h2>
+  <p>For each failing program, a coding agent wrote the smallest edit that keeps the model’s own code and works, and the edit was verified by re-running it with no model in the loop. The share of lines it changes is the <em>repair effort</em>. Fifty-five privileged-API programs score exactly 0 of 30, and their repair effort runs from near zero to one.</p>
+
+  <figure class="wide fig" aria-labelledby="dh-cap">
+    <div class="chart-card">
+      <div class="dh" role="group" aria-label="55 programs that score 0 of 30, by repair effort"><div class="dh-col"><button type="button" class="dh-dot near" data-pid="8c045a27c831" title="Qwen3-VL 32B, nut insertion: 3% of lines changed" aria-label="Qwen3-VL 32B, nut insertion: 3% of lines changed"></button><button type="button" class="dh-dot near" data-pid="b21323ef80f7" title="Qwen3-VL 2B, spill wiping: 5% of lines changed" aria-label="Qwen3-VL 2B, spill wiping: 5% of lines changed"></button><button type="button" class="dh-dot near" data-pid="acb91dfbfdf3" title="Qwen3 8B, nut insertion: 5% of lines changed" aria-label="Qwen3 8B, nut insertion: 5% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot near" data-pid="6455261487f0" title="Qwen3.5 2B, spill wiping: 5% of lines changed" aria-label="Qwen3.5 2B, spill wiping: 5% of lines changed"></button><button type="button" class="dh-dot near" data-pid="202d7235339e" title="Qwen3.5 0.8B, spill wiping: 6% of lines changed" aria-label="Qwen3.5 0.8B, spill wiping: 6% of lines changed"></button><button type="button" class="dh-dot near" data-pid="3bd536fcbb88" title="Qwen3.5 27B, nut insertion: 7% of lines changed" aria-label="Qwen3.5 27B, nut insertion: 7% of lines changed"></button><button type="button" class="dh-dot near" data-pid="c5ddb94e26f2" title="Qwen3.5 9B, nut insertion: 7% of lines changed" aria-label="Qwen3.5 9B, nut insertion: 7% of lines changed"></button><button type="button" class="dh-dot near" data-pid="7a333ab97785" title="Qwen2.5-Coder 7B, nut insertion: 9% of lines changed" aria-label="Qwen2.5-Coder 7B, nut insertion: 9% of lines changed"></button><button type="button" class="dh-dot near" data-pid="b722ec980ef2" title="Qwen3.5 4B, cube lifting: 10% of lines changed" aria-label="Qwen3.5 4B, cube lifting: 10% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="d99d119f5f06" title="Qwen3-VL 8B, nut insertion: 10% of lines changed" aria-label="Qwen3-VL 8B, nut insertion: 10% of lines changed"></button><button type="button" class="dh-dot" data-pid="2959a48311b6" title="Gemma 3 12B, nut insertion: 11% of lines changed" aria-label="Gemma 3 12B, nut insertion: 11% of lines changed"></button><button type="button" class="dh-dot" data-pid="a86bb6608456" title="Qwen3.5 2B, cube lifting: 13% of lines changed" aria-label="Qwen3.5 2B, cube lifting: 13% of lines changed"></button><button type="button" class="dh-dot" data-pid="354e3ade0228" title="Qwen3.5 0.8B, nut insertion: 13% of lines changed" aria-label="Qwen3.5 0.8B, nut insertion: 13% of lines changed"></button><button type="button" class="dh-dot" data-pid="53322897bc04" title="Qwen3.5 0.8B, cube lifting: 15% of lines changed" aria-label="Qwen3.5 0.8B, cube lifting: 15% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="692ff5246487" title="Qwen3 1.7B, nut insertion: 19% of lines changed" aria-label="Qwen3 1.7B, nut insertion: 19% of lines changed"></button><button type="button" class="dh-dot" data-pid="0feeed1b6e4a" title="Qwen3.5 4B, nut insertion: 19% of lines changed" aria-label="Qwen3.5 4B, nut insertion: 19% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="1969e3eebd73" title="Qwen3 8B, cube lifting: 20% of lines changed" aria-label="Qwen3 8B, cube lifting: 20% of lines changed"></button><button type="button" class="dh-dot" data-pid="d95f866f69e8" title="Gemma 3 4B, cube lifting: 20% of lines changed" aria-label="Gemma 3 4B, cube lifting: 20% of lines changed"></button><button type="button" class="dh-dot" data-pid="dcf251c02bbf" title="Gemma 3 4B, nut insertion: 21% of lines changed" aria-label="Gemma 3 4B, nut insertion: 21% of lines changed"></button><button type="button" class="dh-dot" data-pid="d5fcf1e81967" title="Qwen2.5-Coder 3B, cube stacking: 23% of lines changed" aria-label="Qwen2.5-Coder 3B, cube stacking: 23% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="8342c9b02e4a" title="Qwen3 14B, nut insertion: 25% of lines changed" aria-label="Qwen3 14B, nut insertion: 25% of lines changed"></button><button type="button" class="dh-dot" data-pid="43095d10c293" title="Qwen3-VL 2B, cube lifting: 26% of lines changed" aria-label="Qwen3-VL 2B, cube lifting: 26% of lines changed"></button><button type="button" class="dh-dot" data-pid="0e0d6365d8ae" title="Qwen3-VL 2B, cube stacking: 27% of lines changed" aria-label="Qwen3-VL 2B, cube stacking: 27% of lines changed"></button><button type="button" class="dh-dot" data-pid="a734cf837029" title="Qwen3 1.7B, cube lifting: 28% of lines changed" aria-label="Qwen3 1.7B, cube lifting: 28% of lines changed"></button><button type="button" class="dh-dot" data-pid="eabe08645dd3" title="Gemma 3 27B, spill wiping: 29% of lines changed" aria-label="Gemma 3 27B, spill wiping: 29% of lines changed"></button><button type="button" class="dh-dot" data-pid="b6a608c42e2c" title="Qwen3 4B, nut insertion: 30% of lines changed" aria-label="Qwen3 4B, nut insertion: 30% of lines changed"></button><button type="button" class="dh-dot" data-pid="6a98c7c543d8" title="Qwen3 14B, spill wiping: 30% of lines changed" aria-label="Qwen3 14B, spill wiping: 30% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="596af49dbfc0" title="Qwen2.5-Coder 3B, spill wiping: 32% of lines changed" aria-label="Qwen2.5-Coder 3B, spill wiping: 32% of lines changed"></button><button type="button" class="dh-dot" data-pid="afc6b311aed3" title="Qwen3-VL 8B, cube lifting: 33% of lines changed" aria-label="Qwen3-VL 8B, cube lifting: 33% of lines changed"></button><button type="button" class="dh-dot" data-pid="0fa31bc12c81" title="Qwen2.5-Coder 1.5B, nut insertion: 35% of lines changed" aria-label="Qwen2.5-Coder 1.5B, nut insertion: 35% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="ffb459024b50" title="Qwen2.5-Coder 1.5B, cube lifting: 36% of lines changed" aria-label="Qwen2.5-Coder 1.5B, cube lifting: 36% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="28da0e2b6638" title="Qwen3-VL 4B, spill wiping: 42% of lines changed" aria-label="Qwen3-VL 4B, spill wiping: 42% of lines changed"></button><button type="button" class="dh-dot" data-pid="6a1443eea0cc" title="Qwen3 4B, spill wiping: 42% of lines changed" aria-label="Qwen3 4B, spill wiping: 42% of lines changed"></button><button type="button" class="dh-dot" data-pid="72b308ae20c1" title="Qwen2.5-Coder 3B, nut insertion: 43% of lines changed" aria-label="Qwen2.5-Coder 3B, nut insertion: 43% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="bca76f283040" title="Qwen2.5-Coder 1.5B, spill wiping: 46% of lines changed" aria-label="Qwen2.5-Coder 1.5B, spill wiping: 46% of lines changed"></button><button type="button" class="dh-dot" data-pid="4b1984c7e64d" title="Qwen2.5-Coder 7B, cube lifting: 47% of lines changed" aria-label="Qwen2.5-Coder 7B, cube lifting: 47% of lines changed"></button><button type="button" class="dh-dot" data-pid="b296d8967481" title="Qwen3-VL 2B, nut insertion: 47% of lines changed" aria-label="Qwen3-VL 2B, nut insertion: 47% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="b7fa7bcdd8d0" title="Qwen3 4B, cube lifting: 50% of lines changed" aria-label="Qwen3 4B, cube lifting: 50% of lines changed"></button><button type="button" class="dh-dot" data-pid="5c33ddefc93f" title="Qwen3-VL 4B, cube lifting: 50% of lines changed" aria-label="Qwen3-VL 4B, cube lifting: 50% of lines changed"></button><button type="button" class="dh-dot" data-pid="203ec1356c6e" title="Qwen3-VL 4B, nut insertion: 50% of lines changed" aria-label="Qwen3-VL 4B, nut insertion: 50% of lines changed"></button><button type="button" class="dh-dot" data-pid="182bce0f3411" title="Qwen3-VL 8B, spill wiping: 52% of lines changed" aria-label="Qwen3-VL 8B, spill wiping: 52% of lines changed"></button><button type="button" class="dh-dot" data-pid="c3db4fcecebf" title="Qwen3 8B, spill wiping: 53% of lines changed" aria-label="Qwen3 8B, spill wiping: 53% of lines changed"></button><button type="button" class="dh-dot" data-pid="9fec67c20d20" title="Qwen3 1.7B, cube stacking: 53% of lines changed" aria-label="Qwen3 1.7B, cube stacking: 53% of lines changed"></button><button type="button" class="dh-dot" data-pid="c05383192094" title="Qwen3 0.6B, nut insertion: 54% of lines changed" aria-label="Qwen3 0.6B, nut insertion: 54% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="9c02bbf8000b" title="Qwen3 1.7B, spill wiping: 59% of lines changed" aria-label="Qwen3 1.7B, spill wiping: 59% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="9aa8b5eb8b62" title="Qwen3 0.6B, spill wiping: 61% of lines changed" aria-label="Qwen3 0.6B, spill wiping: 61% of lines changed"></button><button type="button" class="dh-dot" data-pid="dc702b55fff8" title="Qwen2.5-Coder 1.5B, cube stacking: 62% of lines changed" aria-label="Qwen2.5-Coder 1.5B, cube stacking: 62% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="88c506d29d99" title="Gemma 3 4B, cube stacking: 68% of lines changed" aria-label="Gemma 3 4B, cube stacking: 68% of lines changed"></button><button type="button" class="dh-dot" data-pid="e19d3ded68a0" title="Qwen3.5 2B, nut insertion: 68% of lines changed" aria-label="Qwen3.5 2B, nut insertion: 68% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="7993b2d06474" title="Gemma 3 4B, spill wiping: 71% of lines changed" aria-label="Gemma 3 4B, spill wiping: 71% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="616993ccfad3" title="Qwen3.5 2B, cube stacking: 76% of lines changed" aria-label="Qwen3.5 2B, cube stacking: 76% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="29b073a0e4f3" title="Qwen3 0.6B, cube lifting: 80% of lines changed" aria-label="Qwen3 0.6B, cube lifting: 80% of lines changed"></button></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="06788121c5ac" title="Qwen3 0.6B, cube stacking: 87% of lines changed" aria-label="Qwen3 0.6B, cube stacking: 87% of lines changed"></button></div><div class="dh-col"></div><div class="dh-col"><button type="button" class="dh-dot" data-pid="90b045d2103b" title="Qwen3.5 0.8B, cube stacking: 99% of lines changed" aria-label="Qwen3.5 0.8B, cube stacking: 99% of lines changed"></button><button type="button" class="dh-dot" data-pid="143db90b314a" title="Qwen3.5 4B, spill wiping: 100% of lines changed" aria-label="Qwen3.5 4B, spill wiping: 100% of lines changed"></button></div></div>
+      <div class="dh-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <p class="dh-label">Share of lines the verified repair changed</p>
+    </div>
+    <figcaption id="dh-cap"><span class="fig-n">Figure 4.</span>The 55 programs that a benchmark gives the same score. The nine filled dots need at most a tenth of their lines changed to solve every scene. Choose a dot to read its program in Figure 6. The median repair changes 41% of a failing program’s lines up to 2B and 13% at 12B and above; at the sensor API, 77% and 29%.</figcaption>
+  </figure>
+
+  <h3 class="sub">The API changes what goes wrong</h3>
+  <p>Each repair carries one tag per distinct cause it had to fix. With the privileged API, the most common causes concern what the task requires: a missing final action, the wrong object. At the sensor levels the new failure is geometry: a camera measurement used as a world coordinate, or the four numbers of a rotation in the wrong order. Frame defects appear in 19 of the 21 models, including every model of 12B and above. Part of the rise is by construction, since the privileged API returns world poses; how high it climbs is not.</p>
+
+  <figure class="wide fig" aria-labelledby="fam-cap">
+    <div class="chart-card">
+      <div class="chart-legend" aria-hidden="true"><span><i class="dot a-priv"></i>Privileged API (n = 70)</span><span><i class="dot a-sens"></i>Sensor levels (n = 154)</span></div>
+      <div class="dumbbell" role="img" aria-label="Share of failing programs with at least one defect in each family. FRAME rises from 4% to 47%, INTERFACE from 26% to 60%, TRAJECTORY falls from 47% to 19%, STRUCTURE goes from 29% to 35%, SEMANTIC stays at 94 to 95%.">
+        <div class="db-axis" aria-hidden="true"><span style="left:0%">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
+        <div class="db-row"><button type="button" class="db-name" data-f="FRAME" title="Show the frame programs in Figure 6">Frame</button><div class="db-track"><i class="db-link" style="left:4%;width:43%"></i><i class="db-ci a-priv" style="left:1%;width:11%"></i><i class="db-ci a-sens" style="left:40%;width:15%"></i><i class="db-pt a-priv" style="left:4%"></i><i class="db-pt a-sens" style="left:47%"></i></div><span class="db-val">4% → <b>47%</b></span></div>
+        <div class="db-row"><button type="button" class="db-name" data-f="INTERFACE" title="Show the interface programs in Figure 6">Interface</button><div class="db-track"><i class="db-link" style="left:26%;width:34%"></i><i class="db-ci a-priv" style="left:17%;width:20%"></i><i class="db-ci a-sens" style="left:52%;width:15%"></i><i class="db-pt a-priv" style="left:26%"></i><i class="db-pt a-sens" style="left:60%"></i></div><span class="db-val">26% → <b>60%</b></span></div>
+        <div class="db-row"><button type="button" class="db-name" data-f="TRAJECTORY" title="Show the trajectory programs in Figure 6">Trajectory</button><div class="db-track"><i class="db-link" style="left:19%;width:28%"></i><i class="db-ci a-priv" style="left:36%;width:23%"></i><i class="db-ci a-sens" style="left:14%;width:12%"></i><i class="db-pt a-priv" style="left:47%"></i><i class="db-pt a-sens" style="left:19%"></i></div><span class="db-val">47% → <b>19%</b></span></div>
+        <div class="db-row"><button type="button" class="db-name" data-f="STRUCTURE" title="Show the structure programs in Figure 6">Structure</button><div class="db-track"><i class="db-link" style="left:29%;width:6%"></i><i class="db-ci a-priv" style="left:19%;width:21%"></i><i class="db-ci a-sens" style="left:28%;width:15%"></i><i class="db-pt a-priv" style="left:29%"></i><i class="db-pt a-sens" style="left:35%"></i></div><span class="db-val">29% → <b>35%</b></span></div>
+        <div class="db-row"><button type="button" class="db-name" data-f="SEMANTIC" title="Show the semantic programs in Figure 6">Semantic</button><div class="db-track"><i class="db-link" style="left:94%;width:1%"></i><i class="db-ci a-priv" style="left:86%;width:12%"></i><i class="db-ci a-sens" style="left:90%;width:7%"></i><i class="db-pt a-priv" style="left:94%"></i><i class="db-pt a-sens" style="left:95%"></i></div><span class="db-val">94% → <b>95%</b></span></div>
+      </div>
+    </div>
+    <figcaption id="fam-cap"><span class="fig-n">Figure 5.</span>Share of failing programs with at least one defect in each family, with Wilson 95% intervals; the sensor levels are the sensor API with and without its worked example. Syntax is left out: 11% and 2%. Trajectory falls because the privileged API’s approach-height argument, the source of most of its trajectory tags, does not exist at the sensor levels. Choose a family to read its programs in Figure 6.</figcaption>
+  </figure>
+
+  <p>The task ranking does not transfer either. Stacking is the easiest task with the privileged API, at 49.0%, and scores 0 of 630 at both sensor levels, although reference programs written by hand against the sensor API solve it in 90 of 90 scenes.</p>
+
   <h2 class="sec" id="programs">Read the failing programs</h2>
-  <p>Every number above counts tags on real programs, and every one of them is here: the 70 failing programs at S1 and the 152 at S3 and S4 that carry a tag, each with the causes its repair had to fix. Choose a program to read it. Pointing at a cause marks the names its evidence mentions in the code.</p>
+  <p>The 70 failing programs at the privileged API and 152 of those at the sensor levels are here, each with the causes its repair had to fix and whether it failed silently. Choose a program to read it. Pointing at a cause marks the names its evidence mentions.</p>
 
   <figure class="wide fig" id="px" aria-labelledby="px-cap">
     <div class="px-card">
       <div class="px-bar">
         <div class="seg" role="group" aria-label="API level" id="px-level">
           <button type="button" data-v="" aria-pressed="true">All levels</button>
-          <button type="button" data-v="S1" aria-pressed="false">S1</button>
-          <button type="button" data-v="S3" aria-pressed="false">S3</button>
-          <button type="button" data-v="S4" aria-pressed="false">S4</button>
+          <button type="button" data-v="S1" aria-pressed="false">Privileged</button>
+          <button type="button" data-v="S3" aria-pressed="false">Sensor</button>
+          <button type="button" data-v="S4" aria-pressed="false">No example</button>
         </div>
         <select class="px-select" id="px-task" aria-label="Task">
           <option value="">All tasks</option>
           <option value="cube_lifting">Cube lifting</option>
           <option value="cube_stack">Cube stacking</option>
-          <option value="nut_assembly">Nut assembly</option>
+          <option value="nut_assembly">Nut insertion</option>
           <option value="spill_wipe">Spill wiping</option>
         </select>
         <div class="pick" role="group" aria-label="Defect family" id="px-fams"></div>
@@ -604,13 +703,23 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
         </div>
       </div>
     </div>
-    <figcaption id="px-cap"><span class="fig-n">Figure 3.</span>The failing programs behind Figures 1 and 2, as each model wrote them, with the tags filed against each one's minimal repair. The marks show where a name the evidence mentions appears in the code; a missing action, for one, has nothing to mark. Programs longer than 90 lines are cut here and complete in the repository.</figcaption>
+    <figcaption id="px-cap"><span class="fig-n">Figure 6.</span>The failing programs as each model wrote them, with the tags filed against each one’s repair. The marks show where a name the evidence mentions appears in the code; a missing action, for one, has nothing to mark. Programs longer than 90 lines are cut here and complete in the <a href="https://huggingface.co/datasets/savoji/OpenCaP">dataset</a>.</figcaption>
   </figure>
 
-  <h2 class="sec" id="checks">Checks and limits</h2>
-  <p><strong>The token cap does not explain the failures.</strong> Raising it from 2,048 to 8,192 tokens fixes no failure of a 12B or larger model: two models loop on one line at any budget, and another completes and still crashes. <strong>No program cheats.</strong> The observation also exposes object poses, and a scan of all 5,040 S3/S4 episodes found no program reading them.</p>
-  <p><strong>The tags come from language models, not people.</strong> Claude Opus 5 tagged every program against its repair. An independent rater from a different model family, GPT-6 Astra, blind to the question, re-tagged a 60-program sample: per-family agreement is κ 0.82 for frame and 0.87 for interface, and both contrasts reproduce in its own labels. The size of the defect-count gap moves between raters, so the family contrasts are the stronger result. No human has rated the packet yet; it ships with the code, ready for one.</p>
-  <p>These are failing programs only: the counts describe what goes wrong, not how often programs fail.</p>
+  <h2 class="sec" id="recommend">What to report before deploying</h2>
+  <p>Each gap becomes a requirement a supervised pilot can meet before the robot moves.</p>
+
+  <ol class="wide recs">
+    <li><b>Evaluate the sizes you might deploy.</b> A leaderboard of frontier models does not say what a smaller one costs.</li>
+    <li><b>Report the type of failure.</b> State the share of failures that never raise an error.</li>
+    <li><b>Make the protocol inspectable.</b> Attach the weights, why generation stopped, how scenes were seeded, and the hardware and parallelism to every number.</li>
+    <li><b>State the unit of analysis and the number of samples.</b> Count programs, not scenes, and report the largest single change.</li>
+    <li><b>Evaluate at the API you will deploy,</b> and measure repair effort there.</li>
+  </ol>
+
+  <h2 class="sec" id="checks">Limits</h2>
+  <p><strong>Simulation only, one benchmark, two families.</strong> The evidence covers four tabletop tasks with no hardware and no closed models, and 18 of the 21 models are Qwen checkpoints. Moving from the privileged to the sensor API changes several things at once, and so does the retry loop; we have not separated them.</p>
+  <p><strong>Repairs and tags come from language models, not people.</strong> One coding agent wrote every repair, so repair effort is an upper bound. Claude Opus 5 tagged every program against its repair, knowing the paper’s argument. A rater from another family, GPT-6 Astra, re-tagged 60 programs blind: κ is 0.82 for frame and 0.87 for interface defects, and both contrasts reproduce in its own labels. The number of defects per program moves with the rater and is the least certain finding, so this page does not lead with it.</p>
 </article>
 
 <section class="appendix" id="citation" aria-label="Citation and resources">
@@ -633,11 +742,11 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
     </div>
     <div class="app-row">
       <h2>Reproducing</h2>
-      <div><p>Every number on this page is regenerated on a CPU from the tags and repairs in the <a href="https://github.com/forall-labs/OpenCaP">GitHub repository</a> and the <a href="https://huggingface.co/datasets/savoji/OpenCaP">public dataset</a>, for example <code>python scripts/cross_tier_report.py --no-truncated</code>. The method, all tables and the limitations are in <a href="https://github.com/forall-labs/OpenCaP/blob/main/docs/WRITEUP.md">the write-up</a>.</p></div>
+      <div><p>The <a href="https://huggingface.co/datasets/savoji/OpenCaP">public dataset</a> holds all 38,250 episodes, the failing programs, their repairs and tags. <a href="https://github.com/forall-labs/OpenCaP/blob/main/docs/REPRODUCE.md">REPRODUCE.md</a> lists the script behind each result; none needs a GPU or an account. The defect analysis is described further in <a href="https://github.com/forall-labs/OpenCaP/blob/main/docs/WRITEUP.md">the write-up</a>.</p></div>
     </div>
     <div class="app-row">
       <h2>Built on</h2>
-      <div><p><a href="https://github.com/capgym/cap-x">CaP-X</a>, with models served by vLLM and perception from SAM3, Molmo and Contact-GraspNet.</p></div>
+      <div><p><a href="https://github.com/capgym/cap-x">CaP-X</a>, with models served by vLLM and perception from SAM 3, Molmo and Contact-GraspNet.</p></div>
     </div>
   </div>
 </section>
@@ -693,25 +802,25 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
     try { localStorage.setItem("theme", next); } catch (e) {}
     label();
   });
-  // ---------- hero: point at a defect to pick out its marks ----------
-  const card = $("#hero-code");
-  card.querySelectorAll(".cc-defects button").forEach((b) => {
-    const on = () => { card.dataset.focus = b.dataset.f; };
-    const off = () => { if (b.getAttribute("aria-pressed") !== "true") delete card.dataset.focus; };
-    b.addEventListener("mouseenter", on); b.addEventListener("focus", on);
-    b.addEventListener("mouseleave", off); b.addEventListener("blur", off);
-    b.addEventListener("click", () => {
-      const was = b.getAttribute("aria-pressed") === "true";
-      card.querySelectorAll(".cc-defects button").forEach((x) => x.setAttribute("aria-pressed", "false"));
-      b.setAttribute("aria-pressed", String(!was));
-      if (was) delete card.dataset.focus; else card.dataset.focus = b.dataset.f;
-    });
-  });
+  // ---------- hero: a silent failure and its repair, replayed ----------
+  const EX = {"lift": {"file": "cube_lifting.py", "model": "Qwen3.5 4B", "diff": [["-", "lift_position = position"], ["-", "lift_quaternion = (0, 0, 1, 0)"], ["+", "lift_position = grasp_position + np.array([0, 0, 0.2])"], ["+", "lift_quaternion = grasp_quaternion"]], "note": "The “lift” goes to the cube’s own position, so the gripper closes but the cube never leaves the table.", "a": "After the repair the gripper holds the red cube above the table.", "b": "The gripper is closed on the red cube, which is still on the table."}, "nut": {"file": "nut_assembly.py", "model": "Qwen3.5 27B", "diff": [["-", "R_nut_center = R.from_quat(nut_center_quat)"], ["+", "R_nut_center = R.from_quat(nut_center_quat[[1, 2, 3, 0]])"], ["-", "R_handle_grasp = R.from_quat(handle_grasp_quat)"], ["+", "R_handle_grasp = R.from_quat(handle_grasp_quat[[1, 2, 3, 0]])"], ["-", "R_block = R.from_quat(block_quat)"], ["+", "R_block = R.from_quat(block_quat[[1, 2, 3, 0]])"], ["+", "goto_home_joint_position()"]], "note": "The API’s quaternions are (w, x, y, z) and SciPy reads (x, y, z, w), so the nut comes to rest 19 cm from the peg.", "a": "After the repair the square nut sits over the peg.", "b": "The square nut lies on the table, away from the peg."}};
+  const escH = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  function showReplay(k) {
+    const e = EX[k];
+    $("#rp-file").textContent = e.file; $("#rp-model").textContent = e.model; $("#rp-note").textContent = e.note;
+    $("#rp-diff").innerHTML = e.diff.map(([s, l]) => `<span class="l ${s === "-" ? "del" : "add"}">${escH(l)}</span>`).join("");
+    const o = $("#rp-orig"), f = $("#rp-fix");
+    o.src = `static/replay-${k}-orig.jpg`; o.alt = e.b; f.src = `static/replay-${k}-fix.jpg`; f.alt = e.a;
+    [...$("#rp-pick").children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+  }
+  $("#rp-pick").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) showReplay(b.dataset.k); });
+  showReplay("lift");
 
-  // ---------- program explorer (Figure 3) ----------
+  // ---------- program explorer (Figure 6) ----------
   const FAMS = ["FRAME", "INTERFACE", "SEMANTIC", "STRUCTURE", "TRAJECTORY", "SYNTAX"];
   const FAM_NAME = { FRAME: "Frame", INTERFACE: "Interface", SEMANTIC: "Semantic", STRUCTURE: "Structure", TRAJECTORY: "Trajectory", SYNTAX: "Syntax" };
-  const TASK_NAME = { cube_lifting: "Cube lifting", cube_stack: "Cube stacking", nut_assembly: "Nut assembly", spill_wipe: "Spill wiping" };
+  const LEVEL_NAME = { S1: "Privileged", S3: "Sensor", S4: "No example" };
+  const TASK_NAME = { cube_lifting: "Cube lifting", cube_stack: "Cube stacking", nut_assembly: "Nut insertion", spill_wipe: "Spill wiping" };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const TOKEN = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(\d+(?:\.\d+)?)\b|\b(def|return|for|in|if|else|elif|import|from|as|while|None|True|False|and|or|not|lambda|with|try|except|class|break|continue|pass|raise)\b|([A-Za-z_]\w*)(?=\s*\()/g;
@@ -772,7 +881,7 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
       b.type = "button"; b.className = "px-item";
       b.setAttribute("aria-pressed", String(r.pid === state.pid));
       const fams = [...new Set(r.tags.map((t) => t.family))];
-      b.innerHTML = `<b>${esc(r.model)}</b><span>${TASK_NAME[r.task]}<span class="lvl">${r.tier}</span><span class="dots" aria-label="${fams.map((f) => FAM_NAME[f]).join(", ")}">${fams.map((f) => `<i class="f-${f}"></i>`).join("")}</span></span>`;
+      b.innerHTML = `<b>${esc(r.model)}</b><span>${TASK_NAME[r.task]}<span class="lvl">${LEVEL_NAME[r.tier]}</span><span class="dots" aria-label="${fams.map((f) => FAM_NAME[f]).join(", ")}">${fams.map((f) => `<i class="f-${f}"></i>`).join("")}</span></span>`;
       b.addEventListener("click", () => { state.pid = r.pid; render(false); });
       box.appendChild(b);
     });
@@ -784,7 +893,7 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
     delete view.dataset.focus;
     if (!r) { $("#px-model").textContent = "No program selected"; $("#px-meta").textContent = ""; $("#px-tags").innerHTML = ""; $("#px-code").innerHTML = ""; $("#px-cut").hidden = true; return; }
     $("#px-model").textContent = r.model;
-    $("#px-meta").innerHTML = `${TASK_NAME[r.task]}<span class="lvl">${r.tier}</span>${r.tags.length} cause${r.tags.length > 1 ? "s" : ""} fixed`;
+    $("#px-meta").innerHTML = `${TASK_NAME[r.task]}<span class="lvl">${LEVEL_NAME[r.tier]}</span>${r.tags.length} cause${r.tags.length > 1 ? "s" : ""} fixed, ${r.silent ? "fails silently" : "raises an error"}`;
     const tags = $("#px-tags"); tags.innerHTML = "";
     const marks = [];
     r.tags.forEach((t, i) => {
@@ -823,6 +932,13 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
     $("#programs").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }));
 
+  // Figure 4: a dot opens its program
+  document.querySelectorAll(".dh-dot").forEach((d) => d.addEventListener("click", () => {
+    state.level = "S1"; state.task = ""; state.fams = new Set(); state.pid = d.dataset.pid;
+    load().then(() => { render(false); const on = $("#px-list [aria-pressed='true']"); if (on) $("#px-list").scrollTop = on.offsetTop - $("#px-list").offsetTop; });
+    $("#programs").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
+
   let loading = null;
   function load() {
     if (!loading) loading = fetch("static/explorer.json").then((r) => r.json()).then((d) => { rows = d; })
@@ -830,7 +946,7 @@ button.db-name:hover { text-decoration-color: currentColor; color: var(--accent-
     return loading;
   }
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); load().then(() => render()); } }, { rootMargin: "600px 0px" });
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); load().then(() => render(false)); } }, { rootMargin: "600px 0px" });
     io.observe($("#px"));
   } else load().then(() => render());
 

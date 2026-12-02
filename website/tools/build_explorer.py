@@ -4,7 +4,7 @@
 
 Joins every tagged failing program to its code: the 70 S1 programs of
 results/tags_s1_hand.json and the 154 S3/S4 programs of results/tags_reduced.json
-that carry a repair level (the same samples as Figure 1 and Table 1 on the page).
+that carry a repair level (the same samples as Figure 5 on the page).
 Evidence strings come from the tag files (S1: results/tags_seeded.json, where the
 tag matches). For each tag, `names` lists the identifiers and quoted strings its
 evidence names that also occur in the code, so the page can mark where they appear.
@@ -29,6 +29,11 @@ code = {}
 for f in ["failures.json", "failures_s3.json", "failures_s4.json", "failures_seeded.json", "failures_frame_s3.json"]:
     for r in json.loads((RES / f).read_text()):
         code.setdefault(r["pid"], r)
+
+#: A program is silent if none of its episodes raised (scripts/silent_failure_report.py).
+silent = {r["pid"]: not (r.get("error") or "").strip()
+          for f in ["failures_seeded.json", "failures_s3.json", "failures_s4.json"]
+          for r in json.loads((RES / f).read_text())}
 
 s1 = json.loads((RES / "tags_s1_hand.json").read_text())
 red = json.loads((RES / "tags_reduced.json").read_text())
@@ -83,6 +88,7 @@ for tier_name, table in (("S1", s1), ("S3/S4", red)):
             "task": r["task"],
             "model": model_name(model),
             "size": BY_KEY[model].params_b,
+            "silent": silent[pid],
             "tags": tags,
             "code": src,
             "cut": cut,

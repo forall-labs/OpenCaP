@@ -10,18 +10,19 @@ Serve the folder, since the program explorer loads its data with `fetch`:
 python -m http.server --directory website 8000    # then open http://localhost:8000
 ```
 
-The charts are drawn in HTML from the numbers of `scripts/cross_tier_report.py` (Tables 1 and 2
-of `docs/WRITEUP.md`), so they follow the light and dark themes.
+The charts are drawn in HTML so they follow the light and dark themes. Their numbers come from
+`paper/figures/data/` (Figures 1, 2 and 4), `scripts/m1_report.py` (Figure 3) and
+`scripts/cross_tier_report.py --no-truncated` (Figure 5).
 
-The program explorer (Figure 3) reads `static/explorer.json`, built from the tag and failure files in
+The program explorer (Figure 6) reads `static/explorer.json`, built from the tag and failure files in
 `results/` by
 
 ```bash
 python3 website/tools/build_explorer.py
 ```
 
-The program in the hero is `results/tags_reduced.json` pid `f9a22ee2b2bd`, with comments and blank
-lines removed; its marks are set by hand in `index.html` from that program's three tags.
+The hero replays two silent failures from `paper/figures/data/replay_jobs.json` (`lift_wrong_target` and
+`nut_frame`) next to their verified repairs; `static/replay-*.jpg` are the final frames of those replays.
 
 `static/fl-page.css` and `static/fl-page.js` are the interactive layer shared by the Forall Labs
 project pages (OpenCaP, AutoPolish, CALVIN-MAX): the hero with a visual beside the title, the sticky
